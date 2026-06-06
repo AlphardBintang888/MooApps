@@ -518,18 +518,17 @@
         </div>
 
         <!-- SCREEN 9: CHECKOUT PEMBAYARAN -->
-        <div id="screen-checkout" class="screen">
-            <div class="header-back">
+        <div id="screen-checkout" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg); width: 100%; height: 100%;">
+            <div class="header-back" style="position: sticky; top: 0; z-index: 60;">
                 <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-cart')"></i>
                 <h3>Pembayaran</h3>
             </div>
 
-            <div class="content-padding">
+            <div class="content-padding" style="padding-bottom: 90px;">
                 <h3 class="section-title mb-10">Alamat Pengiriman</h3>
-                <div class="card mb-20 d-flex-between" style="align-items: flex-start;">
+                <div class="card mb-20 d-flex-between" style="align-items: flex-start; border-top: 3px solid var(--blue-primary); border-radius: 12px 12px 16px 16px;">
                     <div>
-                        <h4 class="text-dark mb-5"><i class="fa-solid fa-location-dot text-red"></i> Rumah - Sandi
-                            Martini</h4>
+                        <h4 class="text-dark mb-5"><i class="fa-solid fa-location-dot text-blue"></i> Rumah - Sandi Martini</h4>
                         <p class="text-small text-gray">Jl. Merdeka No. 45, Kecamatan Sukamaju, Kota Harapan, 12345</p>
                         <p class="text-small text-gray mt-5">+62 812-3456-7890</p>
                     </div>
@@ -537,48 +536,68 @@
                 </div>
 
                 <h3 class="section-title mb-10">Ringkasan Pesanan</h3>
-                <div class="card mb-20 p-0">
-                    <div id="checkout-item-list">
-                        <!-- Dynamic items -->
+                <div class="card mb-20 p-0" style="padding: 16px;">
+                    <div style="margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #f1f5f9;">
+                        <h4 class="text-dark"><i class="fa-solid fa-store text-gray"></i> Koperasi Mekar Jaya</h4>
                     </div>
-                    
-                    <div class="list-item" style="background: var(--gray-bg);">
-                        <div class="list-info">
-                            <h4 class="text-dark">Total Pembayaran</h4>
-                        </div>
-                        <h3 class="text-blue" id="checkout-total-price">Rp 0</h3>
+                    <div id="checkout-item-list">
+                        <!-- Dynamic items will be rendered here -->
                     </div>
                 </div>
 
                 <h3 class="section-title mb-10">Metode Pembayaran</h3>
                 <div class="card mb-20 p-0">
-                    <label class="list-item" style="cursor: pointer;">
+                    <label class="list-item" style="cursor: pointer; padding: 16px; border-bottom: 1px solid #f1f5f9;">
                         <i class="fa-solid fa-building-columns text-purple bg-purple-light icon-box"></i>
                         <div class="list-info">
-                            <h4>Transfer Bank (Virtual Account)</h4>
-                            <p>BCA, Mandiri, BNI, BRI</p>
+                            <h4 style="font-size: 14px;">Transfer Bank (Virtual Account)</h4>
+                            <p style="font-size: 12px; color: var(--gray-text);">BCA, Mandiri, BNI, BRI</p>
                         </div>
                         <input type="radio" name="payment" checked style="accent-color: var(--blue-primary);">
                     </label>
-                    <label class="list-item" style="cursor: pointer;">
+                    <label class="list-item" style="cursor: pointer; padding: 16px; border-bottom: 1px solid #f1f5f9;">
                         <i class="fa-solid fa-wallet text-green bg-green-light icon-box"></i>
                         <div class="list-info">
-                            <h4>E-Wallet</h4>
-                            <p>GoPay, OVO, Dana</p>
+                            <h4 style="font-size: 14px;">E-Wallet</h4>
+                            <p style="font-size: 12px; color: var(--gray-text);">GoPay, OVO, Dana</p>
                         </div>
                         <input type="radio" name="payment" style="accent-color: var(--blue-primary);">
                     </label>
-                    <label class="list-item" style="cursor: pointer;">
+                    <label class="list-item" style="cursor: pointer; padding: 16px;">
                         <i class="fa-solid fa-money-bill-wave text-yellow bg-yellow-light icon-box"></i>
                         <div class="list-info">
-                            <h4>Bayar di Tempat (COD)</h4>
-                            <p>Bayar saat pesanan tiba</p>
+                            <h4 style="font-size: 14px;">Bayar di Tempat (COD)</h4>
+                            <p style="font-size: 12px; color: var(--gray-text);">Bayar saat pesanan tiba</p>
                         </div>
                         <input type="radio" name="payment" style="accent-color: var(--blue-primary);">
                     </label>
                 </div>
+            </div>
 
-                <button class="btn-primary btn-full" onclick="processPayment()">BAYAR SEKARANG</button>
+            <div class="cart-bottom-bar" style="padding: 10px 16px; justify-content: space-between;">
+                <div>
+                    <p style="font-size: 12px; color: var(--text-dark); margin-bottom: 4px;">Total Tagihan</p>
+                    <h3 id="checkout-total-price" style="font-size: 18px; color: var(--blue-primary);">Rp 0</h3>
+                </div>
+                <button class="btn-primary" onclick="processPayment()" style="width: auto; padding: 0 32px; height: 44px; border-radius: 8px;">Bayar</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 9.5: PESANAN SAYA -->
+        <div id="screen-orders" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg); width: 100%; height: 100%;">
+            <div class="header-back" style="position: sticky; top: 0; z-index: 60;">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-user')"></i>
+                <h3>Pesanan Saya</h3>
+            </div>
+            <div class="scroll-pills market-filters" style="padding: 15px 24px; background: white; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9;">
+                <div class="pill active" onclick="switchOrderTab(this, 'all')">Semua</div>
+                <div class="pill" onclick="switchOrderTab(this, 'dikemas')">Dikemas</div>
+                <div class="pill" onclick="switchOrderTab(this, 'dikirim')">Dikirim</div>
+                <div class="pill" onclick="switchOrderTab(this, 'selesai')">Selesai</div>
+            </div>
+            
+            <div class="content-padding" id="orders-list">
+                <!-- Orders will be rendered here by JS -->
             </div>
         </div>
 

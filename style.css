@@ -468,8 +468,8 @@ body {
     flex-shrink: 0;
 }
 .custom-checkbox.checked {
-    background: var(--red);
-    border-color: var(--red);
+    background: var(--blue-primary);
+    border-color: var(--blue-primary);
     color: white;
 }
 .cart-prod-img {
@@ -493,7 +493,7 @@ body {
 .cart-prod-info p {
     font-size: 14px;
     font-weight: 700;
-    color: var(--red);
+    color: var(--blue-primary);
     margin-bottom: 8px;
 }
 .cart-qty-control {
@@ -559,10 +559,10 @@ body {
 }
 .cart-total-info h3 {
     font-size: 16px;
-    color: var(--red);
+    color: var(--blue-primary);
 }
 .cart-checkout-btn {
-    background: var(--red);
+    background: var(--blue-primary);
     color: white;
     border: none;
     padding: 0 24px;
@@ -591,4 +591,68 @@ body {
 .btn-add-cart:hover {
     background: var(--blue-primary);
     color: white;
+}
+
+/* --- ORDER TRACKING --- */
+.order-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+}
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+}
+.order-id {
+    font-size: 13px;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+.order-status {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+.status-dikemas { background: #fffbeb; color: #d97706; }
+.status-dikirim { background: #eff6ff; color: #2563eb; }
+.status-selesai { background: #f0fdf4; color: #16a34a; }
+
+.order-item-list {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.order-item-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+.order-item-info h4 {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+.order-item-info p {
+    font-size: 12px;
+    color: var(--gray-text);
+}
+.order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+}
+.order-total-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-primary);
 }

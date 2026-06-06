@@ -485,12 +485,13 @@ function proceedToCheckout() {
         checkoutList.innerHTML = '';
         selectedItems.forEach(item => {
             const div = document.createElement('div');
-            div.className = 'list-item';
+            div.className = 'order-item-list';
+            div.style.marginBottom = '16px';
             div.innerHTML = `
-                <i class="fa-solid fa-box text-blue bg-blue-light icon-box"></i>
-                <div class="list-info">
-                    <h4>${item.product.name}</h4>
-                    <p>${item.qty} x Rp ${item.product.price.toLocaleString('id-ID')}</p>
+                <img src="${item.product.img}" class="order-item-img" style="width: 50px; height: 50px;">
+                <div class="order-item-info">
+                    <h4 style="font-size: 13px; font-weight: 600;">${item.product.name}</h4>
+                    <p style="font-size: 12px; color: var(--gray-text); margin-top: 4px;">${item.qty} x Rp ${item.product.price.toLocaleString('id-ID')}</p>
                 </div>
             `;
             checkoutList.appendChild(div);
@@ -516,9 +517,134 @@ function switchPill(element) {
 }
 
 
-// Proses Pembayaran
+// --- ORDER TRACKING LOGIC ---
+let myOrders = []; // Array of { id, items, total, status, date }
+let currentOrderTab = 'all';
+
 function processPayment() {
-    openModal('payment-success-modal');
+    const selectedItems = cart.filter(i => i.selected);
+    if (selectedItems.length === 0) return;
+
+    const total = selectedItems.reduce((sum, item) => sum + (item.product.price * item.qty), 0);
+    const orderId = 'MOO-' + Math.floor(100000 + Math.random() * 900000);
+    
+    // Simpan ke daftar pesanan
+    myOrders.unshift({
+        id: orderId,
+        items: [...selectedItems],
+        total: total,
+        status: 'dikemas', // dikemas, dikirim, selesai
+        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+    });
+    
+    // Kosongkan barang yang dibeli dari keranjang
+    cart = cart.filter(i => !i.selected);
+    updateCartBadge();
+    renderCart();
+    
+    alert('Pembayaran Berhasil! Pesanan Anda sedang dikemas.');
+    
+    // Reset tab dan tampilkan
+    currentOrderTab = 'all';
+    const pills = document.querySelectorAll('#screen-orders .pill');
+    if (pills && pills.length > 0) {
+        pills.forEach(p => p.classList.remove('active'));
+        pills[0].classList.add('active');
+    }
+    
+    renderOrders();
+    navigateTo('screen-orders');
+}
+
+function renderOrders() {
+    const list = document.getElementById('orders-list');
+    if (!list) return;
+    
+    list.innerHTML = '';
+    
+    const filteredOrders = currentOrderTab === 'all' 
+        ? myOrders 
+        : myOrders.filter(o => o.status === currentOrderTab);
+        
+    if (filteredOrders.length === 0) {
+        list.innerHTML = `
+            <div class="empty-state">
+                <i class="fa-solid fa-box-open text-gray" style="font-size: 50px; margin-bottom: 15px;"></i>
+                <h4 class="text-gray">Tidak ada pesanan</h4>
+            </div>
+        `;
+        return;
+    }
+    
+    filteredOrders.forEach(order => {
+        let statusText, statusClass;
+        if (order.status === 'dikemas') {
+            statusText = 'Sedang Dikemas'; statusClass = 'status-dikemas';
+        } else if (order.status === 'dikirim') {
+            statusText = 'Sedang Dikirim'; statusClass = 'status-dikirim';
+        } else {
+            statusText = 'Selesai'; statusClass = 'status-selesai';
+        }
+        
+        let itemsHtml = '';
+        order.items.forEach(item => {
+            itemsHtml += `
+                <div class="order-item-list">
+                    <img src="${item.product.img}" class="order-item-img">
+                    <div class="order-item-info">
+                        <h4>${item.product.name}</h4>
+                        <p>${item.qty} ${item.product.unit} x Rp ${item.product.price.toLocaleString('id-ID')}</p>
+                    </div>
+                </div>
+            `;
+        });
+        
+        const card = document.createElement('div');
+        card.className = 'order-card';
+        card.innerHTML = `
+            <div class="order-header">
+                <span class="order-id"><i class="fa-solid fa-store text-gray"></i> Koperasi Mekar Jaya <br><small class="text-gray" style="font-weight:400;">${order.id}</small></span>
+                <span class="order-status ${statusClass}">${statusText}</span>
+            </div>
+            ${itemsHtml}
+            <div class="order-footer">
+                <p class="text-small text-gray">${order.items.length} Produk</p>
+                <div style="text-align: right;">
+                    <p class="text-small text-gray" style="margin-bottom: 2px;">Total Pesanan:</p>
+                    <h3 class="order-total-price">Rp ${order.total.toLocaleString('id-ID')}</h3>
+                </div>
+            </div>
+            ${order.status === 'dikirim' ? `<button class="btn-primary btn-full mt-10" onclick="completeOrder('${order.id}')" style="height: 40px; border-radius: 8px;">Pesanan Diterima</button>` : ''}
+            ${order.status === 'dikemas' ? `<button class="btn-secondary btn-full mt-10" onclick="simulateShipping('${order.id}')" style="height: 40px; border-radius: 8px; font-size: 13px; background: #e2e8f0; color: #475569; border: none;">[Simulasi] Kirim Pesanan</button>` : ''}
+        `;
+        list.appendChild(card);
+    });
+}
+
+function switchOrderTab(element, tabId) {
+    const parent = element.parentElement;
+    const pills = parent.querySelectorAll('.pill');
+    pills.forEach(pill => pill.classList.remove('active'));
+    element.classList.add('active');
+    
+    currentOrderTab = tabId;
+    renderOrders();
+}
+
+function completeOrder(orderId) {
+    const order = myOrders.find(o => o.id === orderId);
+    if (order) {
+        order.status = 'selesai';
+        renderOrders();
+    }
+}
+
+function simulateShipping(orderId) {
+    const order = myOrders.find(o => o.id === orderId);
+    if (order) {
+        order.status = 'dikirim';
+        renderOrders();
+    }
 }
 
 // Simpan Profil
