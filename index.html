@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MooApps - Ekosistem Peternakan Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <div id="screen-auth" class="screen auth-active">
+            <div class="auth-header">
+                <img src="image_5c0628.png" alt="MooApps Logo" class="auth-logo"
+                    onerror="this.src='https://cdn-icons-png.flaticon.com/512/1998/1998610.png'; this.style.width='100px';">
+            </div>
+
+            <div class="auth-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" placeholder="Nomor Telepon">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Kata Sandi">
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Konfirmasi Kata Sandi">
+                </div>
+
+                <button class="btn-primary auth-btn mt-20" onclick="navigateTo('screen-home')">MASUK / DAFTAR</button>
+
+                <p class="auth-link">Dengan mendaftar, Anda menyetujui<br>
+                    <a href="#">Syarat & Ketentuan</a> kami
+                </p>
+            </div>
+        </div>
+
+        <div id="screen-home" class="screen">
+            <div class="header-main">
+                <div>
+                    <p>Halo, Selamat datang!</p>
+                    <h2>Sandi Sasongko</h2>
+                </div>
+                <div class="header-actions">
+                    <div class="notification-icon" onclick="openModal('notif-modal')">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notif-badge" id="notif-badge">2</span>
+                    </div>
+                    <div class="profile-avatar" onclick="navigateNavTo('screen-user', 3)">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-padding">
+                <!-- Ringkasan Dashboard Canggih -->
+                <h3 class="section-title mb-10">Ringkasan Peternakan</h3>
+                <div class="dashboard-summary mb-20">
+                    <div class="summary-box bg-blue-light" onclick="navigateNavTo('screen-monitoring', 1)">
+                        <i class="fa-solid fa-cow text-blue"></i>
+                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
+                            <h3>120</h3>
+                        </div>
+                        <p>Total Ternak</p>
+                    </div>
+                    <div class="summary-box bg-green-light">
+                        <i class="fa-solid fa-heart-pulse text-green"></i>
+                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
+                            <h3 class="text-green">118</h3>
+                            <span style="font-size: 10px; color: var(--green);"><i class="fa-solid fa-arrow-up"></i> 2</span>
+                        </div>
+                        <p>Sehat</p>
+                    </div>
+                    <div class="summary-box bg-red-light" onclick="openModal('sick-modal')" style="cursor: pointer; position: relative; border: 1px solid rgba(239, 68, 68, 0.3); box-shadow: 0 4px 6px rgba(239, 68, 68, 0.1);">
+                        <i class="fa-solid fa-triangle-exclamation text-red"></i>
+                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
+                            <h3 class="text-red">2</h3>
+                            <span style="font-size: 10px; color: var(--red);"><i class="fa-solid fa-arrow-up"></i> 1</span>
+                        </div>
+                        <p>Sakit/Perhatian</p>
+                        <div style="position: absolute; top: -5px; right: -5px; background: var(--red); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"><i class="fa-solid fa-exclamation"></i></div>
+                    </div>
+                </div>
+
+                <div class="status-card-blue" onclick="navigateNavTo('screen-monitoring', 1)">
+                    <div class="card-content-front">
+                        <h3>Status Keseluruhan</h3>
+                        <h2>SANGAT BAIK</h2>
+                        <p class="mt-5 text-small" style="opacity: 0.8; font-size: 11px;"><i class="fa-regular fa-clock"></i> Terakhir diperbarui: 08:05 WIB (2 mnt lalu)</p>
+                        <p class="mt-10 text-small"><i class="fa-solid fa-circle-check"></i> Semua sensor IoT aktif.</p>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Menu Utama</h3>
+                <div class="grid-menu">
+                    <div class="menu-item menu-cyan" onclick="navigateTo('screen-kelola')">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <p>MANAJEMEN</p>
+                    </div>
+                    <div class="menu-item menu-red" onclick="navigateTo('screen-edu')">
+                        <i class="fa-solid fa-brain"></i>
+                        <p>PENGETAHUAN</p>
+                    </div>
+                    <div class="menu-item menu-purple" onclick="navigateTo('screen-konsultasi')">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <p>KONSULTASI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: MONITORING (GRAFIK, AI, GPS) -->
+        <div id="screen-monitoring" class="screen">
+            <div class="header-back">
+                <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"></i>
+                <h3>Pemantauan Real-time</h3>
+            </div>
+
+            <div class="content-padding">
+                <!-- Dropdown Pilih Ternak -->
+                <div class="select-cattle mb-20">
+                    <select id="cattle-select" onchange="changeCattle()">
+                        <option value="mumu">Mumu (Sapi Limousin - ID: 46U)</option>
+                        <option value="boni">Boni (Sapi Brahman - ID: 88A)</option>
+                        <option value="susi">Susi (Sapi Perah - ID: 12B)</option>
+                    </select>
+                </div>
+
+                <div class="health-status bg-blue-light" id="health-status-card">
+                    <div class="health-icon" id="cattle-emoji"
+                        style="font-size: 35px; background: white; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 50%; box-shadow: var(--shadow-sm); border: 2px solid var(--blue-primary);">
+                        🐮</div>
+                    <div>
+                        <h4 id="health-title" class="text-blue-dark">Ternak Sehat</h4>
+                        <p id="health-desc">Kondisi tubuh ternak terpantau normal dan aktif hari ini.</p>
+                    </div>
+                </div>
+
+                <!-- Grafik Chart.js -->
+                <div class="card mb-20">
+                    <h4 class="text-dark mb-10"><i class="fa-solid fa-chart-line text-blue"></i> Grafik Detak Jantung
+                        (24 Jam)</h4>
+                    <div class="chart-container">
+                        <canvas id="heartRateChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="grid-vitals mb-20">
+                    <div class="vital-card">
+                        <p>Suhu Tubuh</p>
+                        <h3><span class="text-yellow" id="vital-temp">39</span> <small>°C</small></h3>
+                    </div>
+                    <div class="vital-card">
+                        <p>Detak Jantung</p>
+                        <h3><span class="text-green" id="vital-bpm">60</span> <small>bpm</small></h3>
+                    </div>
+                </div>
+
+                <!-- AI Analysis Button -->
+                <button class="btn-primary btn-full mb-20 bg-purple-gradient" onclick="analyzeAI()">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Analisis AI Otomatis
+                </button>
+
+                <!-- GPS Location -->
+                <div class="card mb-20" onclick="openModal('map-modal')" style="cursor: pointer;">
+                    <div class="d-flex-between mb-10">
+                        <h4 class="text-dark"><i class="fa-solid fa-location-dot text-red"></i> Lokasi GPS Terkini</h4>
+                        <i class="fa-solid fa-up-right-and-down-left-from-center text-gray"></i>
+                    </div>
+                    <div class="gps-map"
+                        style="height: 180px; width: 100%; border-radius: 12px; overflow: hidden; z-index: 1; border: 1px solid #e2e8f0;">
+                        <div id="mini-map" style="height: 100%; width: 100%; z-index: 1;"></div>
+                    </div>
+                    <p id="gps-text" class="text-small text-gray mt-10"><i class="fa-regular fa-clock"></i> Diperbarui 2
+                        menit yang lalu. Zona: Padang Rumput Utara.</p>
+                </div>
+
+                <!-- Riwayat Kesehatan -->
+                <h3 class="section-title mb-10">Riwayat Kesehatan</h3>
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="hist-icon bg-green-light"><i class="fa-solid fa-syringe text-green"></i></div>
+                        <div class="hist-info">
+                            <h4>Vaksinasi PMK</h4>
+                            <p>12 Mei 2026 - Drh. Andi</p>
+                        </div>
+                    </div>
+                    <div class="history-item">
+                        <div class="hist-icon bg-blue-light"><i class="fa-solid fa-stethoscope text-blue"></i></div>
+                        <div class="hist-info">
+                            <h4>Pemeriksaan Rutin</h4>
+                            <p>01 April 2026 - Normal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: MARKETPLACE (PENCARIAN, FILTER, KERANJANG) -->
+        <div id="screen-market" class="screen">
+            <div class="header-blue market-header">
+                <div class="d-flex-between">
+                    <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"></i>
+                    <div class="cart-icon" onclick="navigateTo('screen-cart')">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge" id="nav-cart-badge" style="display:none;">0</span>
+                    </div>
+                </div>
+                <div class="search-bar mt-20 no-shadow">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari ternak, pakan, atau obat...">
+                </div>
+            </div>
+
+            <div class="market-shop-card">
+                <img src="https://images.unsplash.com/photo-1595859703019-9be896ff0e68?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                    alt="Kandang" class="shop-img">
+                <div class="shop-info">
+                    <h3>Koperasi Mekar Jaya</h3>
+                    <p>Supplier resmi pakan & bibit sapi unggul.</p>
+                    <div class="rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i> 5.0
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-pills market-filters">
+                <div class="pill active" onclick="switchPill(this)">Semua</div>
+                <div class="pill" onclick="switchPill(this)">Hasil Ternak</div>
+                <div class="pill" onclick="switchPill(this)">Pakan & Nutrisi</div>
+                <div class="pill" onclick="switchPill(this)">Vitamin & Obat</div>
+                <div class="pill" onclick="switchPill(this)">Peralatan</div>
+            </div>
+
+            <div class="product-list" id="market-product-list">
+                <!-- Products will be rendered by JS -->
+            </div>
+        </div>
+
+        <!-- SCREEN: KERANJANG SAYA -->
+        <div id="screen-cart" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg); width: 100%; height: 100%;">
+            <div class="header-back" style="position: sticky; top: 0; z-index: 60;">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-market')"></i>
+                <h3>Keranjang Saya</h3>
+            </div>
+            
+            <div id="cart-empty-state" class="empty-state" style="display:none;">
+                <i class="fa-solid fa-cart-arrow-down text-gray" style="font-size: 60px; margin-bottom: 20px;"></i>
+                <h3 class="text-dark">Keranjang Kosong</h3>
+                <p class="text-gray">Belum ada barang di keranjang Anda.</p>
+                <button class="btn-primary mt-20" onclick="navigateTo('screen-market')">Belanja Sekarang</button>
+            </div>
+
+            <div id="cart-list" style="padding-bottom: 80px;">
+                <!-- Cart items will be rendered by JS -->
+            </div>
+
+            <div class="cart-bottom-bar" id="cart-bottom-bar">
+                <div class="cart-select-all" onclick="toggleAllCartCheck()">
+                    <div class="custom-checkbox" id="cart-check-all">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <span>Semua</span>
+                </div>
+                <div class="cart-total-info">
+                    <p>Total Harga</p>
+                    <h3 id="cart-total-price">Rp 0</h3>
+                </div>
+                <button class="cart-checkout-btn" id="cart-btn-checkout" onclick="proceedToCheckout()" disabled>
+                    Checkout (0)
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: EDUKASI -->
+        <div id="screen-edu" class="screen">
+            <div class="video-header">
+                <i class="fa-solid fa-arrow-left text-white" onclick="navigateNavTo('screen-home', 0)"
+                    style="position:absolute; top:20px; left:20px; font-size:20px; z-index:10; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); border-radius:50%;"></i>
+                <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                <div class="video-title">
+                    <p>TUTORIAL POPULER</p>
+                    <h3>Cara Penggunaan Kalung Sensor IoT pada Sapi</h3>
+                </div>
+            </div>
+
+            <div class="content-padding">
+                <h3 class="section-title mb-10">Modul Edukasi AI</h3>
+                <p class="text-gray text-small mb-20">Temukan panduan cerdas yang disesuaikan dengan kondisi peternakan
+                    Anda.</p>
+
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari topik...">
+                </div>
+
+                <div class="scroll-pills">
+                    <div class="pill active" onclick="switchPill(this)">Rekomendasi AI</div>
+                    <div class="pill" onclick="switchPill(this)">Penyakit</div>
+                    <div class="pill" onclick="switchPill(this)">Bisnis</div>
+                </div>
+
+                <div class="article-list">
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1570044565651-7f0535dc6a2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Sapi PMK" class="article-img">
+                        <div class="article-top">
+                            <span class="tag bg-purple-light text-purple"><i
+                                    class="fa-solid fa-wand-magic-sparkles"></i> REKOMENDASI AI</span>
+                            <span class="views"><i class="fa-regular fa-eye"></i> 273</span>
+                        </div>
+                        <h4>Tindakan Pencegahan PMK Berdasarkan Analisis Cuaca Saat Ini</h4>
+                        <p class="author"><i class="fa-solid fa-robot"></i> Sistem AI MooApps</p>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Pakan Sapi" class="article-img">
+                        <div class="article-top">
+                            <span class="tag bg-blue-light text-blue"><i class="fa-solid fa-wheat-awn"></i> PAKAN</span>
+                            <span class="views"><i class="fa-regular fa-eye"></i> 1.450</span>
+                        </div>
+                        <h4>Formulasi Pakan Hijauan untuk Penggemukan Sapi Potong</h4>
+                        <p class="author"><i class="fa-solid fa-user-doctor"></i> Drh. Wahyu</p>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+                            alt="Bisnis Ternak" class="article-img">
+                        <div class="article-top">
+                            <span class="tag bg-green-light text-green"><i class="fa-solid fa-chart-line"></i>
+                                BISNIS</span>
+                            <span class="views"><i class="fa-regular fa-eye"></i> 890</span>
+                        </div>
+                        <h4>Peluang Usaha Peternakan Menjelang Idul Adha 2026</h4>
+                        <p class="author"><i class="fa-solid fa-briefcase"></i> Budi Santoso</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: PROFIL & STATISTIK -->
+        <div id="screen-user" class="screen">
+            <div class="profile-header">
+                <div class="profile-img"><i class="fa-solid fa-user"></i></div>
+                <h2>Sandi Sasongko</h2>
+                <p>Peternak Aktif | +62 812-3456-7890</p>
+            </div>
+
+            <div class="profile-menu">
+                <!-- Statistik -->
+                <h3 class="section-title">Statistik Aktivitas</h3>
+                <div class="stats-grid mb-20">
+                    <div class="stat-card">
+                        <h4>Rp 5.2Jt</h4>
+                        <p>Pembelian Bulan Ini</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>12</h4>
+                        <p>Sesi Konsultasi</p>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Akun Saya</h3>
+                <div class="profile-item" onclick="navigateTo('screen-edit-profile')">
+                    <i class="fa-solid fa-user-pen"></i>
+                    <p>Edit Profil</p>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="profile-item" onclick="navigateTo('screen-kelola')">
+                    <i class="fa-solid fa-database"></i>
+                    <p>Ekspor Data Ternak (Excel)</p>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+
+                <h3 class="section-title mt-20">Lainnya</h3>
+                <div class="profile-item" onclick="navigateTo('screen-auth')">
+                    <i class="fa-solid fa-right-from-bracket" style="color: var(--red); background: #fee2e2;"></i>
+                    <p style="color: var(--red);">Keluar</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 7: KELOLA USAHA (MANAJEMEN & KALENDER) -->
+        <div id="screen-kelola" class="screen">
+            <div class="header-back">
+                <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"></i>
+                <h3>Manajemen Peternakan</h3>
+            </div>
+
+            <div class="content-padding">
+                <h3 class="section-title mb-10">Kalender Kegiatan</h3>
+                <!-- Simple Calendar Mockup -->
+                <div class="calendar-card mb-20" style="padding: 10px;">
+                    <div style="display: flex; justify-content: center; width: 100%;">
+                        <input type="text" id="inline-calendar" style="display:none;">
+                    </div>
+                    <hr style="border-top:1px dashed #eee; margin:15px 0; border-bottom:0; border-left:0; border-right:0;">
+                    <div class="event-item" id="event-display">
+                        <div class="event-dot bg-red"></div>
+                        <div class="event-info">
+                            <h4 id="event-title">Jadwal Vaksinasi PMK Tahap 2</h4>
+                            <p class="text-small text-gray" id="event-desc">Pilih tanggal untuk melihat jadwal lain</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="section-title mb-10">Data Ternak</h3>
+                <div class="card p-0">
+                    <div class="list-item" onclick="navigateTo('screen-inventaris')" style="cursor: pointer;">
+                        <i class="fa-solid fa-cow text-blue bg-blue-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Daftar Inventaris Sapi</h4>
+                            <p>120 Ekor Terdata</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray"></i>
+                    </div>
+                    <div class="list-item" onclick="navigateTo('screen-keuangan')" style="cursor: pointer;">
+                        <i class="fa-solid fa-file-invoice-dollar text-green bg-green-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Laporan Keuangan</h4>
+                            <p>Pemasukan & Pengeluaran</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 8: KONSULTASI -->
+        <div id="screen-konsultasi" class="screen"
+            style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+            <div class="header-blue"
+                style="display: flex; align-items: center; gap: 15px; padding: 25px 24px 20px; border-radius: 0 0 24px 24px; color: white; flex-shrink: 0; z-index: 10; box-shadow: var(--shadow-sm);">
+                <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"
+                    style="font-size: 20px; cursor: pointer;"></i>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <div style="position: relative;">
+                        <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                            alt="Dokter"
+                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2);">
+                        <div
+                            style="width: 12px; height: 12px; background: #22c55e; border-radius: 50%; position: absolute; bottom: 0; right: -2px; border: 2px solid var(--blue-primary);">
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 16px; margin: 0; color: white;">Drh. Wahyu</h3>
+                        <p style="font-size: 12px; margin: 0; color: rgba(255,255,255,0.8);">Dokter Hewan Besar - Online
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Area Chat -->
+            <div class="chat-container" id="chat-box"
+                style="flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth;">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <span
+                        style="background: #e2e8f0; color: #64748b; padding: 4px 12px; border-radius: 12px; font-size: 11px;">Hari
+                        ini, 09:41</span>
+                </div>
+
+                <!-- Chat Bubble (Dokter) -->
+                <div style="display: flex; gap: 10px; max-width: 85%;">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Drh"
+                        style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
+                    <div
+                        style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
+                        <p style="font-size: 14px; color: var(--text-dark); margin: 0; line-height: 1.5;">Halo Sandi!
+                            Ada yang bisa saya bantu terkait kesehatan ternak Anda hari ini?</p>
+                        <span style="font-size: 10px; color: #94a3b8; margin-top: 5px; display: block;">09:41</span>
+                    </div>
+                </div>
+
+                <!-- Chat Bubble (Dokter - Auto Peringatan) -->
+                <div style="display: flex; gap: 10px; max-width: 85%;">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                        alt="Drh"
+                        style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
+                    <div
+                        style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
+                        <p style="font-size: 14px; color: var(--text-dark); margin: 0; line-height: 1.5;">Saya melihat
+                            peringatan dari sensor bahwa suhu sapi "Boni" mencapai 40.5°C. Apakah Boni tampak lesu?</p>
+                        <span style="font-size: 10px; color: #94a3b8; margin-top: 5px; display: block;">09:42</span>
+                    </div>
+                </div>
+
+                <div id="chat-spacer"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div
+                style="background: white; padding: 15px 20px; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; box-shadow: 0 -4px 10px rgba(0,0,0,0.02); flex-shrink: 0; z-index: 10;">
+                <div style="color: #94a3b8; font-size: 20px; cursor: pointer;">
+                    <i class="fa-solid fa-paperclip"></i>
+                </div>
+                <input type="text" id="chat-input" placeholder="Ketik pesan balasan..."
+                    style="flex: 1; background: #f1f5f9; border: none; padding: 12px 16px; border-radius: 20px; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; width: 100%;">
+                <div onclick="sendMessage()"
+                    style="width: 42px; height: 42px; background: var(--blue-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 10px rgba(59,130,246,0.3); flex-shrink: 0;">
+                    <i class="fa-solid fa-paper-plane" style="transform: translateX(-1px) translateY(1px);"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 9: CHECKOUT PEMBAYARAN -->
+        <div id="screen-checkout" class="screen">
+            <div class="header-back">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-cart')"></i>
+                <h3>Pembayaran</h3>
+            </div>
+
+            <div class="content-padding">
+                <h3 class="section-title mb-10">Alamat Pengiriman</h3>
+                <div class="card mb-20 d-flex-between" style="align-items: flex-start;">
+                    <div>
+                        <h4 class="text-dark mb-5"><i class="fa-solid fa-location-dot text-red"></i> Rumah - Sandi
+                            Martini</h4>
+                        <p class="text-small text-gray">Jl. Merdeka No. 45, Kecamatan Sukamaju, Kota Harapan, 12345</p>
+                        <p class="text-small text-gray mt-5">+62 812-3456-7890</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray" style="margin-top: 5px;"></i>
+                </div>
+
+                <h3 class="section-title mb-10">Ringkasan Pesanan</h3>
+                <div class="card mb-20 p-0">
+                    <div id="checkout-item-list">
+                        <!-- Dynamic items -->
+                    </div>
+                    
+                    <div class="list-item" style="background: var(--gray-bg);">
+                        <div class="list-info">
+                            <h4 class="text-dark">Total Pembayaran</h4>
+                        </div>
+                        <h3 class="text-blue" id="checkout-total-price">Rp 0</h3>
+                    </div>
+                </div>
+
+                <h3 class="section-title mb-10">Metode Pembayaran</h3>
+                <div class="card mb-20 p-0">
+                    <label class="list-item" style="cursor: pointer;">
+                        <i class="fa-solid fa-building-columns text-purple bg-purple-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Transfer Bank (Virtual Account)</h4>
+                            <p>BCA, Mandiri, BNI, BRI</p>
+                        </div>
+                        <input type="radio" name="payment" checked style="accent-color: var(--blue-primary);">
+                    </label>
+                    <label class="list-item" style="cursor: pointer;">
+                        <i class="fa-solid fa-wallet text-green bg-green-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>E-Wallet</h4>
+                            <p>GoPay, OVO, Dana</p>
+                        </div>
+                        <input type="radio" name="payment" style="accent-color: var(--blue-primary);">
+                    </label>
+                    <label class="list-item" style="cursor: pointer;">
+                        <i class="fa-solid fa-money-bill-wave text-yellow bg-yellow-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Bayar di Tempat (COD)</h4>
+                            <p>Bayar saat pesanan tiba</p>
+                        </div>
+                        <input type="radio" name="payment" style="accent-color: var(--blue-primary);">
+                    </label>
+                </div>
+
+                <button class="btn-primary btn-full" onclick="processPayment()">BAYAR SEKARANG</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 10: EDIT PROFIL -->
+        <div id="screen-edit-profile" class="screen">
+            <div class="header-back">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-user')"></i>
+                <h3>Edit Profil</h3>
+            </div>
+
+            <div class="content-padding">
+                <div style="text-align: center; margin-bottom: 30px; position: relative;">
+                    <div class="profile-img" style="margin: 0 auto;">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div
+                        style="width: 36px; height: 36px; background: var(--blue-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; bottom: 0; left: 50%; transform: translateX(20px); border: 3px solid white; cursor: pointer;">
+                        <i class="fa-solid fa-camera" style="font-size: 14px;"></i>
+                    </div>
+                </div>
+
+                <div class="input-group mb-20"
+                    style="background: var(--white); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm);">
+                    <i class="fa-solid fa-user text-gray"></i>
+                    <input type="text" value="Sandi Sasongko" placeholder="Nama Lengkap">
+                </div>
+                <div class="input-group mb-20"
+                    style="background: var(--white); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm);">
+                    <i class="fa-solid fa-phone text-gray"></i>
+                    <input type="tel" value="+62 812-3456-7890" placeholder="Nomor Telepon">
+                </div>
+                <div class="input-group mb-20"
+                    style="background: var(--white); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm);">
+                    <i class="fa-solid fa-envelope text-gray"></i>
+                    <input type="email" value="sandi.Sasongko@email.com" placeholder="Email">
+                </div>
+                <div class="input-group mb-20"
+                    style="background: var(--white); border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm);">
+                    <i class="fa-solid fa-location-dot text-gray"></i>
+                    <input type="text" value="Jl. Merdeka No. 45, Kota Harapan" placeholder="Alamat">
+                </div>
+
+                <button class="btn-primary btn-full mt-10" onclick="saveProfile()">Simpan Perubahan</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 11: INVENTARIS SAPI -->
+        <div id="screen-inventaris" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg);">
+            <div class="header-back" style="position: sticky; top: 0; z-index: 60;">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-kelola')"></i>
+                <h3>Inventaris Sapi</h3>
+            </div>
+            <div class="content-padding">
+                <div class="search-bar mb-20">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari ID Sapi atau Jenis...">
+                </div>
+                <div class="card p-0">
+                    <div class="list-item" onclick="navigateNavTo('screen-monitoring', 1); setTimeout(()=> {document.getElementById('cattle-select').value='mumu'; if(typeof changeCattle === 'function') changeCattle();}, 300);" style="cursor: pointer;">
+                        <div style="width: 40px; height: 40px; background: #e0f2fe; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--blue-primary); font-size: 20px; flex-shrink: 0;">🐮</div>
+                        <div class="list-info">
+                            <h4>Mumu (ID: 46U)</h4>
+                            <p class="text-small text-gray">Sapi Limousin - Sehat</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray"></i>
+                    </div>
+                    <div class="list-item" onclick="navigateNavTo('screen-monitoring', 1); setTimeout(()=> {document.getElementById('cattle-select').value='boni'; if(typeof changeCattle === 'function') changeCattle();}, 300);" style="cursor: pointer;">
+                        <div style="width: 40px; height: 40px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 20px; flex-shrink: 0;">🐮</div>
+                        <div class="list-info">
+                            <h4>Boni (ID: 88A)</h4>
+                            <p class="text-small text-red">Sapi Brahman - Perhatian</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 12: LAPORAN KEUANGAN -->
+        <div id="screen-keuangan" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg);">
+            <div class="header-back" style="position: sticky; top: 0; z-index: 60;">
+                <i class="fa-solid fa-arrow-left" onclick="navigateTo('screen-kelola')"></i>
+                <h3>Laporan Keuangan</h3>
+            </div>
+            <div class="content-padding">
+                <div class="status-card-blue mb-20" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <div class="card-content-front">
+                        <h3>Saldo Kas</h3>
+                        <h2>Rp 24.500.000</h2>
+                        <p class="mt-10 text-small"><i class="fa-solid fa-arrow-trend-up"></i> +15% dari bulan lalu</p>
+                    </div>
+                </div>
+                <h3 class="section-title mb-10">Transaksi Terakhir</h3>
+                <div class="card p-0">
+                    <div class="list-item">
+                        <i class="fa-solid fa-arrow-down text-red bg-red-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Beli Pakan Konsentrat</h4>
+                            <p class="text-small text-gray">12 Juni 2026</p>
+                        </div>
+                        <h4 class="text-red">- Rp 2.500.000</h4>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-arrow-up text-green bg-green-light icon-box"></i>
+                        <div class="list-info">
+                            <h4>Jual 2 Ekor Sapi Pedet</h4>
+                            <p class="text-small text-gray">10 Juni 2026</p>
+                        </div>
+                        <h4 class="text-green">+ Rp 18.000.000</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION -->
+        <nav id="bottom-nav" class="bottom-nav hidden">
+            <div class="nav-item active" onclick="navigateNav(this, 'screen-home')">
+                <i class="fa-solid fa-house"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="nav-item" onclick="navigateNav(this, 'screen-monitoring')">
+                <i class="fa-solid fa-wave-square"></i>
+                <span>Monitor</span>
+            </div>
+            <div class="nav-item" onclick="navigateNav(this, 'screen-market')">
+                <i class="fa-solid fa-store"></i>
+                <span>Pasar</span>
+            </div>
+
+        </nav>
+
+        <!-- MODAL: Notifikasi -->
+        <div id="notif-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Notifikasi (2 Baru)</h3>
+                    <i class="fa-solid fa-xmark close-modal" onclick="closeModal('notif-modal')"
+                        style="background: transparent; font-size: 24px;"></i>
+                </div>
+                <div class="modal-body">
+                    <div class="notif-item unread">
+                        <div class="notif-icon bg-red-light"><i class="fa-solid fa-triangle-exclamation text-red"></i>
+                        </div>
+                        <div>
+                            <h4>Sapi "Boni" Butuh Perhatian!</h4>
+                            <p>Suhu tubuh meningkat (40°C). Segera periksa!</p>
+                            <span class="time">Baru saja</span>
+                        </div>
+                    </div>
+                    <div class="notif-item unread">
+                        <div class="notif-icon bg-yellow-light"><i class="fa-solid fa-syringe text-yellow"></i></div>
+                        <div>
+                            <h4>Pengingat Vaksinasi</h4>
+                            <p>Jadwal vaksin PMK dalam 2 hari lagi.</p>
+                            <span class="time">2 jam yang lalu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Daftar Ternak Sakit -->
+        <div id="sick-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header bg-red-light text-red" style="border-radius: 24px 24px 0 0; padding: 20px;">
+                    <h3><i class="fa-solid fa-triangle-exclamation"></i> Butuh Perhatian Segera</h3>
+                    <i class="fa-solid fa-xmark close-modal" onclick="closeModal('sick-modal')" style="background: transparent; font-size: 24px; color: var(--red);"></i>
+                </div>
+                <div class="modal-body" style="padding: 24px;">
+                    <p class="text-gray text-small mb-15">Terdapat 2 sapi yang menunjukkan anomali data hari ini.</p>
+                    
+                    <div class="list-item mb-10" style="border: 1px solid #fee2e2; border-radius: 12px; cursor: pointer; background: white;" onclick="closeModal('sick-modal'); navigateNavTo('screen-monitoring', 1); setTimeout(() => { document.getElementById('cattle-select').value='boni'; if(typeof changeCattle === 'function') changeCattle(); }, 300);">
+                        <div style="width: 40px; height: 40px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 20px; flex-shrink: 0;">🐮</div>
+                        <div class="list-info">
+                            <h4 class="text-dark">Boni (ID: 88A)</h4>
+                            <p class="text-red" style="font-weight: 500;"><i class="fa-solid fa-temperature-arrow-up"></i> Suhu tinggi (40.5°C)</p>
+                            <p class="text-small text-gray mt-5">Kandang B - Blok 2</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-red"></i>
+                    </div>
+                    
+                    <div class="list-item" style="border: 1px solid #fee2e2; border-radius: 12px; cursor: pointer; background: white;" onclick="closeModal('sick-modal'); navigateNavTo('screen-monitoring', 1);">
+                        <div style="width: 40px; height: 40px; background: #fee2e2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--red); font-size: 20px; flex-shrink: 0;">🐮</div>
+                        <div class="list-info">
+                            <h4 class="text-dark">Susi (ID: 12B)</h4>
+                            <p class="text-red" style="font-weight: 500;"><i class="fa-solid fa-heart-crack"></i> Detak jantung tidak teratur</p>
+                            <p class="text-small text-gray mt-5">Kandang A - Blok 1</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-red"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: AI Analysis -->
+        <div id="ai-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header bg-purple-gradient text-white"
+                    style="border-radius: 24px 24px 0 0; padding: 20px;">
+                    <h3><i class="fa-solid fa-robot"></i> Analisis AI MooApps</h3>
+                </div>
+                <div class="modal-body" style="padding: 24px;">
+                    <div class="ai-loader" id="ai-loader">
+                        <i class="fa-solid fa-circle-notch fa-spin text-purple" style="font-size: 40px;"></i>
+                        <p class="mt-10 text-gray">AI sedang menganalisis data sensor 24 jam terakhir...</p>
+                    </div>
+                    <div class="ai-result hidden" id="ai-result">
+                        <div class="alert bg-green-light mb-10"
+                            style="padding: 15px; border-radius: 12px; display: flex; gap: 10px;">
+                            <i class="fa-solid fa-check-circle text-green" style="font-size: 20px;"></i>
+                            <div>
+                                <h4 class="text-green mb-5">Diagnosis: Normal</h4>
+                                <p class="text-small text-gray">Detak jantung stabil (60bpm). Pola makan dan gerak
+                                    sangat baik.</p>
+                            </div>
+                        </div>
+                        <h4 class="mb-10 text-dark">Rekomendasi Tindakan:</h4>
+                        <ul style="padding-left: 20px; font-size: 14px; color: var(--gray-text); line-height: 1.6;">
+                            <li>Pertahankan porsi pakan konsentrat.</li>
+                            <li>Berikan tambahan air minum di siang hari karena perkiraan cuaca terik.</li>
+                        </ul>
+                        <button class="btn-primary btn-full mt-20" onclick="closeModal('ai-modal')">Tutup
+                            Analisis</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Payment Success -->
+        <div id="payment-success-modal" class="modal-overlay">
+            <div class="modal-content" style="border-radius: 24px;">
+                <div class="modal-body" style="padding: 40px 24px; text-align: center;">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <i class="fa-solid fa-check text-green" style="font-size: 40px;"></i>
+                    </div>
+                    <h3 class="text-dark mb-10" style="font-size: 22px;">Pembayaran Berhasil!</h3>
+                    <p class="text-gray mb-20">Pesanan Anda telah kami terima dan sedang diproses oleh penjual. Anda
+                        dapat melacak status pesanan di menu Profil.</p>
+                    <button class="btn-primary btn-full"
+                        onclick="closeModal('payment-success-modal'); navigateNavTo('screen-home', 0)">Kembali ke
+                        Beranda</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Map / GPS -->
+        <div id="map-modal" class="modal-overlay">
+            <div class="modal-content" style="border-radius: 20px; overflow: hidden; padding: 0;">
+                <div style="position: absolute; top: 15px; right: 15px; z-index: 10;">
+                    <i class="fa-solid fa-xmark close-modal" onclick="closeModal('map-modal')"
+                        style="background: rgba(0,0,0,0.5); color: white;"></i>
+                </div>
+                <div style="position: relative; height: 400px; width: 100%;">
+                    <div id="modal-map" style="height: 100%; width: 100%; z-index: 1;"></div>
+                </div>
+                <div style="padding: 20px;">
+                    <h3 class="text-dark mb-5" id="modal-map-title">Lokasi: Padang Rumput Utara</h3>
+                    <p class="text-gray text-small" id="modal-map-time">Diperbarui 2 menit yang lalu.</p>
+                    <button class="btn-primary btn-full mt-15" onclick="closeModal('map-modal')">Tutup Peta</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if(typeof flatpickr !== 'undefined') {
+                flatpickr("#inline-calendar", {
+                    inline: true,
+                    defaultDate: "today",
+                    onChange: function(selectedDates, dateStr, instance) {
+                        var title = document.getElementById('event-title');
+                        var desc = document.getElementById('event-desc');
+                        var dot = document.querySelector('.event-dot');
+                        if(dateStr === flatpickr.formatDate(new Date(), "Y-m-d")) {
+                            title.innerText = "Jadwal Vaksinasi PMK Tahap 2";
+                            desc.innerText = "Pukul 09:00 WIB";
+                            if(dot) dot.className = "event-dot bg-red";
+                        } else {
+                            title.innerText = "Tidak ada jadwal untuk " + dateStr;
+                            desc.innerText = "Ketuk untuk tambah jadwal";
+                            if(dot) dot.className = "event-dot bg-gray";
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
