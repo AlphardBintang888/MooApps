@@ -47,76 +47,123 @@
         </div>
 
         <div id="screen-home" class="screen">
-            <div class="header-main">
-                <div>
-                    <p>Halo, Selamat datang!</p>
-                    <h2>Sandi Sasongko</h2>
+            <!-- Halodoc style header -->
+            <div class="halodoc-header">
+                <div class="hd-top-bar" style="align-items: center;">
+                    <div class="hd-greeting">
+                        <h2 class="text-white" style="font-size: 22px; margin-bottom: 4px;">Halo, Sandi!</h2>
+                        <p class="text-white" style="opacity: 0.9; font-size: 13px;">Pantau terus kesehatan ternak Anda.</p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="notification-icon" onclick="openModal('notif-modal')" style="background: rgba(255,255,255,0.2); color: white;">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-badge" id="notif-badge" style="border-color: var(--blue-primary);">2</span>
+                        </div>
+                        <div class="profile-avatar" onclick="navigateNavTo('screen-user', 3)" style="border: 2px solid white; background: transparent; color: white;">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
                 </div>
-                <div class="header-actions">
-                    <div class="notification-icon" onclick="openModal('notif-modal')">
-                        <i class="fa-regular fa-bell"></i>
-                        <span class="notif-badge" id="notif-badge">2</span>
-                    </div>
-                    <div class="profile-avatar" onclick="navigateNavTo('screen-user', 3)">
-                        <i class="fa-solid fa-user"></i>
-                    </div>
+                
+                <div class="search-bar mt-20 no-shadow" style="padding: 12px 18px; margin-bottom: 0;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Cari dokter, obat, atau panduan...">
                 </div>
             </div>
 
-            <div class="content-padding">
-                <!-- Ringkasan Dashboard Canggih -->
-                <h3 class="section-title mb-10">Ringkasan Peternakan</h3>
-                <div class="dashboard-summary mb-20">
-                    <div class="summary-box bg-blue-light" onclick="navigateNavTo('screen-monitoring', 1)">
-                        <i class="fa-solid fa-cow text-blue"></i>
-                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
-                            <h3>120</h3>
+            <div class="content-padding" style="margin-top: -20px; position: relative; z-index: 5;">
+                <!-- Main Menu Grid (Halodoc Style) -->
+                <div class="hd-menu-grid mb-20">
+                    <div class="hd-menu-item" onclick="bukaKonsultasiNormal()">
+                        <div class="hd-icon-box bg-purple-light text-purple">
+                            <i class="fa-solid fa-user-doctor"></i>
                         </div>
-                        <p>Total Ternak</p>
+                        <p>Chat Dokter</p>
                     </div>
-                    <div class="summary-box bg-green-light">
-                        <i class="fa-solid fa-heart-pulse text-green"></i>
-                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
-                            <h3 class="text-green">118</h3>
-                            <span style="font-size: 10px; color: var(--green);"><i class="fa-solid fa-arrow-up"></i> 2</span>
+                    <div class="hd-menu-item" onclick="navigateTo('screen-market')">
+                        <div class="hd-icon-box bg-blue-light text-blue">
+                            <i class="fa-solid fa-pills"></i>
                         </div>
-                        <p>Sehat</p>
+                        <p>Apotek</p>
                     </div>
-                    <div class="summary-box bg-red-light" onclick="openModal('sick-modal')" style="cursor: pointer; position: relative; border: 1px solid rgba(239, 68, 68, 0.3); box-shadow: 0 4px 6px rgba(239, 68, 68, 0.1);">
-                        <i class="fa-solid fa-triangle-exclamation text-red"></i>
-                        <div style="display: flex; align-items: baseline; justify-content: center; gap: 5px;">
-                            <h3 class="text-red">2</h3>
-                            <span style="font-size: 10px; color: var(--red);"><i class="fa-solid fa-arrow-up"></i> 1</span>
+                    <div class="hd-menu-item" onclick="navigateNavTo('screen-monitoring', 1)">
+                        <div class="hd-icon-box bg-cyan-light text-cyan">
+                            <i class="fa-solid fa-satellite-dish"></i>
                         </div>
-                        <p>Sakit/Perhatian</p>
-                        <div style="position: absolute; top: -5px; right: -5px; background: var(--red); color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.2);"><i class="fa-solid fa-exclamation"></i></div>
+                        <p>Pantau IoT</p>
+                    </div>
+                    <div class="hd-menu-item" onclick="navigateTo('screen-kelola')">
+                        <div class="hd-icon-box bg-yellow-light text-yellow">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <p>Manajemen</p>
                     </div>
                 </div>
 
-                <div class="status-card-blue" onclick="navigateNavTo('screen-monitoring', 1)">
-                    <div class="card-content-front">
-                        <h3>Status Keseluruhan</h3>
-                        <h2>SANGAT BAIK</h2>
-                        <p class="mt-5 text-small" style="opacity: 0.8; font-size: 11px;"><i class="fa-regular fa-clock"></i> Terakhir diperbarui: 08:05 WIB (2 mnt lalu)</p>
-                        <p class="mt-10 text-small"><i class="fa-solid fa-circle-check"></i> Semua sensor IoT aktif.</p>
+                <!-- Emergency Banner -->
+                <div class="hd-emergency-banner ripple" onclick="bukaKonsultasiDarurat()">
+                    <div class="d-flex-between">
+                        <div style="display: flex; gap: 12px; align-items: center;">
+                            <div class="hd-em-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                            <div>
+                                <h4 class="text-white" style="font-size: 15px; margin-bottom: 2px;">Layanan Darurat</h4>
+                                <p class="text-white" style="font-size: 11px; opacity: 0.9;">Panggil dokter segera untuk ternak kritis</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-white"></i>
                     </div>
                 </div>
 
-                <h3 class="section-title">Menu Utama</h3>
-                <div class="grid-menu">
-                    <div class="menu-item menu-cyan" onclick="navigateTo('screen-kelola')">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        <p>MANAJEMEN</p>
+                <!-- Status Peternakan Widget -->
+                <div class="d-flex-between mb-10 mt-20">
+                    <h3 class="section-title" style="margin:0;">Status Peternakan</h3>
+                    <span class="text-blue text-small" style="font-weight: 600; cursor: pointer;" onclick="navigateNavTo('screen-monitoring', 1)">Lihat Detail</span>
+                </div>
+                
+                <div class="card p-0 mb-20" style="border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm);">
+                    <div style="padding: 15px; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 40px; height: 40px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <i class="fa-solid fa-cow text-green" style="font-size: 18px;"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-dark" style="font-size: 15px; margin-bottom: 2px;">Kondisi Sangat Baik</h4>
+                                <p class="text-gray text-small">118/120 Ternak Sehat</p>
+                            </div>
+                        </div>
+                        <h2 class="text-green" style="font-size: 24px;">98%</h2>
                     </div>
-                    <div class="menu-item menu-red" onclick="navigateTo('screen-edu')">
-                        <i class="fa-solid fa-brain"></i>
-                        <p>PENGETAHUAN</p>
-                    </div>
-                    <div class="menu-item menu-purple" onclick="navigateTo('screen-konsultasi')">
-                        <i class="fa-solid fa-user-doctor"></i>
-                        <p>KONSULTASI</p>
+                    <div style="padding: 12px 15px; background: #fafafa; display: flex; gap: 15px;">
+                        <div style="flex: 1; display: flex; gap: 8px; align-items: center;">
+                            <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--red);"></div>
+                            <p class="text-small text-dark" style="font-weight: 500;">2 Perlu Perhatian <span class="text-red" style="cursor: pointer; text-decoration: underline;" onclick="openModal('sick-modal')">(Cek)</span></p>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Edukasi / Artikel -->
+                <div class="d-flex-between mb-10">
+                    <h3 class="section-title" style="margin:0;">Artikel Pilihan</h3>
+                    <span class="text-blue text-small" style="font-weight: 600; cursor: pointer;" onclick="navigateTo('screen-edu')">Lihat Semua</span>
+                </div>
+                
+                <div class="hd-article-scroll">
+                    <div class="hd-article-card" onclick="navigateTo('screen-edu')">
+                        <img src="https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?auto=format&fit=crop&w=300&q=80" alt="Artikel">
+                        <div class="hd-article-content">
+                            <h4>Pentingnya Hijauan Berkualitas</h4>
+                            <p>Tips memilih rumput odot terbaik untuk sapi potong...</p>
+                        </div>
+                    </div>
+                    <div class="hd-article-card" onclick="navigateTo('screen-edu')">
+                        <img src="https://images.unsplash.com/photo-1584308666744-24d5e4a4c643?auto=format&fit=crop&w=300&q=80" alt="Artikel">
+                        <div class="hd-article-content">
+                            <h4>Mengenal Gejala PMK</h4>
+                            <p>Deteksi dini penyakit mulut dan kuku pada hewan...</p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -287,70 +334,6 @@
             </div>
         </div>
 
-        <!-- SCREEN 5: EDUKASI -->
-        <div id="screen-edu" class="screen">
-            <div class="video-header">
-                <i class="fa-solid fa-arrow-left text-white" onclick="navigateNavTo('screen-home', 0)"
-                    style="position:absolute; top:20px; left:20px; font-size:20px; z-index:10; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); border-radius:50%;"></i>
-                <div class="play-btn"><i class="fa-solid fa-play"></i></div>
-                <div class="video-title">
-                    <p>TUTORIAL POPULER</p>
-                    <h3>Cara Penggunaan Kalung Sensor IoT pada Sapi</h3>
-                </div>
-            </div>
-
-            <div class="content-padding">
-                <h3 class="section-title mb-10">Modul Edukasi AI</h3>
-                <p class="text-gray text-small mb-20">Temukan panduan cerdas yang disesuaikan dengan kondisi peternakan
-                    Anda.</p>
-
-                <div class="search-bar">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" placeholder="Cari topik...">
-                </div>
-
-                <div class="scroll-pills">
-                    <div class="pill active" onclick="switchPill(this)">Rekomendasi AI</div>
-                    <div class="pill" onclick="switchPill(this)">Penyakit</div>
-                    <div class="pill" onclick="switchPill(this)">Bisnis</div>
-                </div>
-
-                <div class="article-list">
-                    <div class="article-card">
-                        <img src="https://images.unsplash.com/photo-1570044565651-7f0535dc6a2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-                            alt="Sapi PMK" class="article-img">
-                        <div class="article-top">
-                            <span class="tag bg-purple-light text-purple"><i
-                                    class="fa-solid fa-wand-magic-sparkles"></i> REKOMENDASI AI</span>
-                            <span class="views"><i class="fa-regular fa-eye"></i> 273</span>
-                        </div>
-                        <h4>Tindakan Pencegahan PMK Berdasarkan Analisis Cuaca Saat Ini</h4>
-                        <p class="author"><i class="fa-solid fa-robot"></i> Sistem AI MooApps</p>
-                    </div>
-                    <div class="article-card">
-                        <img src="https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-                            alt="Pakan Sapi" class="article-img">
-                        <div class="article-top">
-                            <span class="tag bg-blue-light text-blue"><i class="fa-solid fa-wheat-awn"></i> PAKAN</span>
-                            <span class="views"><i class="fa-regular fa-eye"></i> 1.450</span>
-                        </div>
-                        <h4>Formulasi Pakan Hijauan untuk Penggemukan Sapi Potong</h4>
-                        <p class="author"><i class="fa-solid fa-user-doctor"></i> Drh. Wahyu</p>
-                    </div>
-                    <div class="article-card">
-                        <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
-                            alt="Bisnis Ternak" class="article-img">
-                        <div class="article-top">
-                            <span class="tag bg-green-light text-green"><i class="fa-solid fa-chart-line"></i>
-                                BISNIS</span>
-                            <span class="views"><i class="fa-regular fa-eye"></i> 890</span>
-                        </div>
-                        <h4>Peluang Usaha Peternakan Menjelang Idul Adha 2026</h4>
-                        <p class="author"><i class="fa-solid fa-briefcase"></i> Budi Santoso</p>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         <!-- SCREEN 6: PROFIL & STATISTIK -->
         <div id="screen-user" class="screen">
@@ -436,83 +419,6 @@
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray"></i>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- SCREEN 8: KONSULTASI -->
-        <div id="screen-konsultasi" class="screen"
-            style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
-            <div class="header-blue"
-                style="display: flex; align-items: center; gap: 15px; padding: 25px 24px 20px; border-radius: 0 0 24px 24px; color: white; flex-shrink: 0; z-index: 10; box-shadow: var(--shadow-sm);">
-                <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"
-                    style="font-size: 20px; cursor: pointer;"></i>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <div style="position: relative;">
-                        <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                            alt="Dokter"
-                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2);">
-                        <div
-                            style="width: 12px; height: 12px; background: #22c55e; border-radius: 50%; position: absolute; bottom: 0; right: -2px; border: 2px solid var(--blue-primary);">
-                        </div>
-                    </div>
-                    <div>
-                        <h3 style="font-size: 16px; margin: 0; color: white;">Drh. Wahyu</h3>
-                        <p style="font-size: 12px; margin: 0; color: rgba(255,255,255,0.8);">Dokter Hewan Besar - Online
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Area Chat -->
-            <div class="chat-container" id="chat-box"
-                style="flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 15px; scroll-behavior: smooth;">
-                <div style="text-align: center; margin-bottom: 10px;">
-                    <span
-                        style="background: #e2e8f0; color: #64748b; padding: 4px 12px; border-radius: 12px; font-size: 11px;">Hari
-                        ini, 09:41</span>
-                </div>
-
-                <!-- Chat Bubble (Dokter) -->
-                <div style="display: flex; gap: 10px; max-width: 85%;">
-                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                        alt="Drh"
-                        style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
-                    <div
-                        style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
-                        <p style="font-size: 14px; color: var(--text-dark); margin: 0; line-height: 1.5;">Halo Sandi!
-                            Ada yang bisa saya bantu terkait kesehatan ternak Anda hari ini?</p>
-                        <span style="font-size: 10px; color: #94a3b8; margin-top: 5px; display: block;">09:41</span>
-                    </div>
-                </div>
-
-                <!-- Chat Bubble (Dokter - Auto Peringatan) -->
-                <div style="display: flex; gap: 10px; max-width: 85%;">
-                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                        alt="Drh"
-                        style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
-                    <div
-                        style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
-                        <p style="font-size: 14px; color: var(--text-dark); margin: 0; line-height: 1.5;">Saya melihat
-                            peringatan dari sensor bahwa suhu sapi "Boni" mencapai 40.5°C. Apakah Boni tampak lesu?</p>
-                        <span style="font-size: 10px; color: #94a3b8; margin-top: 5px; display: block;">09:42</span>
-                    </div>
-                </div>
-
-                <div id="chat-spacer"></div>
-            </div>
-
-            <!-- Input Area -->
-            <div
-                style="background: white; padding: 15px 20px; border-top: 1px solid #e2e8f0; display: flex; gap: 12px; align-items: center; box-shadow: 0 -4px 10px rgba(0,0,0,0.02); flex-shrink: 0; z-index: 10;">
-                <div style="color: #94a3b8; font-size: 20px; cursor: pointer;">
-                    <i class="fa-solid fa-paperclip"></i>
-                </div>
-                <input type="text" id="chat-input" placeholder="Ketik pesan balasan..."
-                    style="flex: 1; background: #f1f5f9; border: none; padding: 12px 16px; border-radius: 20px; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; width: 100%;">
-                <div onclick="sendMessage()"
-                    style="width: 42px; height: 42px; background: var(--blue-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; border-radius: 50%; cursor: pointer; box-shadow: 0 4px 10px rgba(59,130,246,0.3); flex-shrink: 0;">
-                    <i class="fa-solid fa-paper-plane" style="transform: translateX(-1px) translateY(1px);"></i>
                 </div>
             </div>
         </div>
@@ -641,6 +547,173 @@
                 </div>
 
                 <button class="btn-primary btn-full mt-10" onclick="saveProfile()">Simpan Perubahan</button>
+            </div>
+        </div>
+        <!-- SCREEN 8: EDUKASI / PENGETAHUAN -->
+        <div id="screen-edu" class="screen">
+            <div class="header-blue" style="padding-bottom: 0;">
+                <div class="d-flex-between mb-15">
+                    <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"></i>
+                    <h3 style="margin: 0;">Pengetahuan</h3>
+                    <div style="width: 24px;"></div>
+                </div>
+                
+                <div class="search-bar mb-15 no-shadow">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="edu-search" placeholder="Cari artikel, video, atau modul..." onkeyup="filterEdu()">
+                </div>
+                
+                <div style="display: flex; justify-content: space-between;">
+                    <div class="edu-tab active ripple" onclick="switchEduTab(this, 'artikel')">Artikel</div>
+                    <div class="edu-tab ripple" onclick="switchEduTab(this, 'video')">Video</div>
+                    <div class="edu-tab ripple" onclick="switchEduTab(this, 'modul')">Modul AI</div>
+                </div>
+            </div>
+
+            <div class="content-padding">
+                <div id="edu-article-filters" class="scroll-pills market-filters mb-15" style="margin: -10px -24px 15px; padding: 10px 24px;">
+                    <div class="pill active" onclick="filterArticleCat(this, 'Semua')">Semua</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Rekomendasi AI')">Rekomendasi AI</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Penyakit')">Penyakit</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Pakan')">Pakan</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Bisnis')">Bisnis</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Reproduksi')">Reproduksi</div>
+                    <div class="pill" onclick="filterArticleCat(this, 'Peralatan')">Peralatan</div>
+                </div>
+                
+                <div id="edu-content-container">
+                    <!-- Konten dinamis -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: ARTIKEL DETAIL -->
+        <div id="screen-article-detail" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--white);">
+            <div id="article-detail-img" style="width: 100%; height: 250px; background: #94a3b8; position: relative;">
+                <i class="fa-solid fa-arrow-left text-white ripple" onclick="navigateTo('screen-edu')"
+                    style="position:absolute; top:20px; left:20px; font-size:20px; z-index:10; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); border-radius:50%;"></i>
+                <i class="fa-regular fa-bookmark text-white ripple" id="article-bookmark-btn" onclick="toggleBookmark()"
+                    style="position:absolute; top:20px; right:20px; font-size:20px; z-index:10; cursor:pointer; width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); border-radius:50%;"></i>
+            </div>
+            <div class="content-padding" style="padding-bottom: 80px;">
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;" id="article-detail-tags"></div>
+                <h2 id="article-detail-title" class="text-dark mb-15" style="line-height: 1.4;">Judul Artikel</h2>
+                <div class="d-flex-between mb-20 pb-20" style="border-bottom: 1px solid #f1f5f9;">
+                    <p class="author text-gray" id="article-detail-author"><i class="fa-solid fa-user"></i> Penulis</p>
+                    <p class="text-small text-gray" id="article-detail-date">12 Mei 2026</p>
+                </div>
+                <div id="article-detail-body" style="color: var(--text-dark); line-height: 1.8; font-size: 15px;">
+                    <!-- Content -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: PILIH DOKTER -->
+        <div id="screen-doctor-list" class="screen">
+            <div class="header-back" style="padding-bottom: 10px;">
+                <i class="fa-solid fa-arrow-left" onclick="navigateNavTo('screen-home', 0)"></i>
+                <h3>Pilih Dokter Hewan</h3>
+            </div>
+            <div class="content-padding">
+                <p class="text-gray text-small mb-20">Konsultasikan kesehatan ternak Anda dengan ahlinya. Dokter yang online siap merespon cepat.</p>
+                <div id="doctor-list-container">
+                    <div class="card p-0 mb-15 ripple" style="overflow: hidden; cursor: pointer;" onclick="selectDoctor('Drh. Wahyu S.')">
+                        <div class="d-flex-between" style="padding: 15px;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="position: relative;">
+                                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?auto=format&fit=crop&w=150&q=80" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                                    <div style="position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; background: var(--green); border: 2px solid white; border-radius: 50%;"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-dark">Drh. Wahyu S.</h4>
+                                    <p class="text-small text-blue">Spesialis Sapi Potong</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #f59e0b; font-size: 12px; margin-bottom: 5px;"><i class="fa-solid fa-star"></i> 4.9</div>
+                                <span class="tag bg-green-light text-green" style="font-size: 10px; padding: 4px 8px;">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-0 mb-15 ripple" style="overflow: hidden; cursor: pointer;" onclick="selectDoctor('Drh. Sartika')">
+                        <div class="d-flex-between" style="padding: 15px;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="position: relative;">
+                                    <img src="https://images.unsplash.com/photo-1594824432258-294747dbbf32?auto=format&fit=crop&w=150&q=80" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                                    <div style="position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; background: var(--green); border: 2px solid white; border-radius: 50%;"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-dark">Drh. Sartika</h4>
+                                    <p class="text-small text-blue">Spesialis Reproduksi</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #f59e0b; font-size: 12px; margin-bottom: 5px;"><i class="fa-solid fa-star"></i> 4.8</div>
+                                <span class="tag bg-green-light text-green" style="font-size: 10px; padding: 4px 8px;">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card p-0 mb-15" style="overflow: hidden; opacity: 0.6;">
+                        <div class="d-flex-between" style="padding: 15px;">
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <div style="position: relative;">
+                                    <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&q=80" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; filter: grayscale(100%);">
+                                    <div style="position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; background: #94a3b8; border: 2px solid white; border-radius: 50%;"></div>
+                                </div>
+                                <div>
+                                    <h4 class="text-dark">Drh. Anton</h4>
+                                    <p class="text-small text-blue">Ahli Gizi Ternak</p>
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="color: #f59e0b; font-size: 12px; margin-bottom: 5px;"><i class="fa-solid fa-star"></i> 4.7</div>
+                                <span class="tag" style="background: #e2e8f0; color: #64748b; font-size: 10px; padding: 4px 8px;">Offline</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN: CHAT KONSULTASI -->
+        <div id="screen-konsultasi" class="screen" style="position: absolute; top: 0; left: 0; z-index: 50; background: var(--gray-bg); width: 100%; height: 100%; padding-bottom: 0; overflow: hidden;">
+            <div class="header-back" style="padding: 20px 24px 15px; background: var(--white); box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: relative; z-index: 60; color: var(--text-dark);">
+                <i class="fa-solid fa-arrow-left ripple" onclick="navigateTo('screen-doctor-list')" style="color: var(--text-dark); background: transparent;"></i>
+                <div style="display: flex; align-items: center; gap: 12px; margin-left: 5px;">
+                    <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?auto=format&fit=crop&w=150&q=80" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <div>
+                        <h3 style="font-size: 16px; margin-bottom: 2px; color: var(--text-dark);">Drh. Wahyu S.</h3>
+                        <p style="font-size: 12px; color: var(--green); margin: 0;"><i class="fa-solid fa-circle" style="font-size: 8px;"></i> Online</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="emergency-banner" style="display: none; background: var(--red); color: white; padding: 10px 15px; font-size: 13px; font-weight: 600; text-align: center; z-index: 55; position: relative; flex-shrink: 0;">
+            </div>
+            
+            <div id="chat-box" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; background: var(--gray-bg);">
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <span style="background: #e2e8f0; color: var(--gray-text); font-size: 11px; padding: 4px 12px; border-radius: 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.05);">HARI INI</span>
+                </div>
+                <div id="chat-spacer" style="height: 1px; min-height: 1px;"></div>
+            </div>
+
+            <div id="quick-reply-chips" style="display: none; padding: 12px 15px; background: var(--white); overflow-x: auto; border-top: 1px solid #e2e8f0; gap: 8px; flex-shrink: 0; -ms-overflow-style: none; scrollbar-width: none;">
+                <span class="pill" style="border: 1px solid var(--red); color: var(--red); padding: 6px 12px; font-size: 12px; cursor: pointer; background: var(--red-light); flex-shrink: 0; font-weight: 600;" onclick="sendQuickReply('Ya, tampak lesu')">Ya, tampak lesu</span>
+                <span class="pill" style="border: 1px solid var(--red); color: var(--red); padding: 6px 12px; font-size: 12px; cursor: pointer; background: var(--red-light); flex-shrink: 0; font-weight: 600;" onclick="sendQuickReply('Ada pembengkakan')">Ada pembengkakan</span>
+                <span class="pill" style="border: 1px solid var(--red); color: var(--red); padding: 6px 12px; font-size: 12px; cursor: pointer; background: var(--red-light); flex-shrink: 0; font-weight: 600;" onclick="sendQuickReply('Tidak mau makan')">Tidak mau makan</span>
+                <span class="pill" style="border: 1px solid var(--green); color: var(--green); padding: 6px 12px; font-size: 12px; cursor: pointer; background: var(--green-light); flex-shrink: 0; font-weight: 600;" onclick="sendQuickReply('Kondisi membaik')">Kondisi membaik</span>
+            </div>
+
+            <div style="padding: 10px 20px; background: var(--white); display: flex; gap: 8px; align-items: center; flex-shrink: 0; border-top: 1px solid #e2e8f0;">
+                <div style="flex: 1; background: #f1f5f9; border-radius: 24px; padding: 10px 16px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-regular fa-face-smile text-gray" style="font-size: 20px; color: var(--gray-text);"></i>
+                    <input type="text" id="chat-input" placeholder="Ketik pesan..." style="border: none; background: transparent; width: 100%; outline: none; font-size: 15px; color: var(--text-dark);">
+                    <i class="fa-solid fa-paperclip text-gray" style="cursor: pointer; font-size: 18px; color: var(--gray-text);"></i>
+                </div>
+                <button class="btn-primary ripple" onclick="sendMessage()" style="width: 44px; height: 44px; border-radius: 50%; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--blue-gradient); box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);">
+                    <i class="fa-solid fa-paper-plane" style="margin-left: -2px; color: white;"></i>
+                </button>
             </div>
         </div>
 
@@ -862,9 +935,67 @@
             </div>
         </div>
 
+        <!-- MODAL: Video Player -->
+        <div id="video-modal" class="modal-overlay">
+            <div class="modal-content" style="border-radius: 20px; overflow: hidden; padding: 0; background: #0f172a;">
+                <div style="position: relative; height: 250px; width: 100%; display: flex; align-items: center; justify-content: center; background: #000;">
+                    <!-- Simulasi Video -->
+                    <i class="fa-solid fa-play text-white ripple" id="video-play-btn" style="font-size: 40px; cursor: pointer;"></i>
+                    
+                    <div style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 10px; background: linear-gradient(transparent, rgba(0,0,0,0.8));">
+                        <div style="width: 100%; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; margin-bottom: 8px; overflow: hidden;">
+                            <div id="video-progress" style="width: 0%; height: 100%; background: var(--blue-primary); transition: width 0.1s linear;"></div>
+                        </div>
+                        <div class="d-flex-between text-white text-small">
+                            <span id="video-time">0:00</span>
+                            <span id="video-duration">3:45</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding: 20px; background: var(--white);">
+                    <h3 class="text-dark mb-5" id="video-modal-title">Judul Video</h3>
+                    <p class="text-gray text-small mb-15">Simulasi Video Player Interactive</p>
+                    <button class="btn-primary btn-full ripple" onclick="closeModal('video-modal'); stopVideo()">Tutup Video</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Modul AI Detail -->
+        <div id="modul-modal" class="modal-overlay">
+            <div class="modal-content" style="border-radius: 20px 20px 0 0; overflow: hidden; padding: 0;">
+                <div class="header-back" style="position: sticky; top: 0; z-index: 10; padding: 20px; box-shadow: none; border-bottom: 1px solid #f1f5f9;">
+                    <i class="fa-solid fa-arrow-left ripple" onclick="closeModal('modul-modal')" style="width: 30px; height: 30px; background: transparent;"></i>
+                    <h3 id="modul-modal-title" style="font-size: 16px;">Detail Modul</h3>
+                </div>
+                <div style="padding: 20px; background: var(--blue-light);">
+                    <div class="d-flex-between mb-10">
+                        <span class="text-small text-blue" style="font-weight: 600;"><i class="fa-solid fa-list-check"></i> <span id="modul-modal-progress-text">0/5 Selesai</span></span>
+                    </div>
+                    <div style="width: 100%; height: 6px; background: #cce0ff; border-radius: 3px; overflow: hidden;">
+                        <div id="modul-modal-progress-bar" style="width: 0%; height: 100%; background: var(--blue-primary); transition: width 0.3s ease;"></div>
+                    </div>
+                </div>
+                <div class="content-padding" id="modul-modal-list" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Diisi JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL: Doctor Confirm -->
+        <div id="doctor-confirm-modal" class="modal-overlay">
+            <div class="modal-content" style="border-radius: 24px; padding: 24px; text-align: center;">
+                <h3 style="font-size: 18px; color: var(--text-dark); margin-bottom: 10px;" id="confirm-doctor-name">Mulai konsultasi dengan Drh. Nama?</h3>
+                <p style="font-size: 14px; color: var(--gray-text); margin-bottom: 24px;">Sesi chat akan dimulai.</p>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn-secondary btn-full ripple" onclick="closeModal('doctor-confirm-modal')" style="background: #f1f5f9; color: var(--gray-text); border: none; padding: 14px; border-radius: 12px; font-weight: 600;">Batal</button>
+                    <button class="btn-primary btn-full ripple" onclick="proceedToConsultation()" style="padding: 14px;">Lanjut</button>
+                </div>
+            </div>
+        </div>
+
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             if(typeof flatpickr !== 'undefined') {

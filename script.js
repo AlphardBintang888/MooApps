@@ -1,9 +1,12 @@
-// Harga Produk (Simulasi)
 const products = [
     { id: 'p1', name: 'Daging Sapi Premium (Wagyu)', price: 150000, img: 'prod_beef_1780710549693.png', category: 'Hasil Ternak', unit: 'Kg' },
-    { id: 'p2', name: 'Susu Sapi Segar', price: 25000, img: 'prod_milk_1780710562625.png', category: 'Hasil Ternak', unit: 'Liter' },
+    { id: 'p2', name: 'Susu Sapi Segar (Murni)', price: 25000, img: 'prod_milk_1780710562625.png', category: 'Hasil Ternak', unit: 'Liter' },
     { id: 'p3', name: 'Pakan Konsentrat 50Kg', price: 250000, img: 'prod_feed_1780710571200.png', category: 'Pakan & Nutrisi', unit: 'Sak' },
-    { id: 'p4', name: 'Multivitamin Cair', price: 85000, img: 'prod_vitamin_1780710581453.png', category: 'Vitamin & Obat', unit: 'Botol' }
+    { id: 'p4', name: 'Multivitamin Cair Sapi', price: 85000, img: 'prod_vitamin_1780710581453.png', category: 'Vitamin & Obat', unit: 'Botol' },
+    { id: 'p5', name: 'Daging Sapi Has Dalam', price: 135000, img: 'https://images.unsplash.com/photo-1603048297172-c92544798d5e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80', category: 'Hasil Ternak', unit: 'Kg' },
+    { id: 'p6', name: 'Rumput Odot Segar', price: 15000, img: 'https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80', category: 'Pakan & Nutrisi', unit: 'Ikat' },
+    { id: 'p7', name: 'Obat Cacing Sapi (Albendazole)', price: 45000, img: 'https://images.unsplash.com/photo-1584308666744-24d5e4a4c643?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80', category: 'Vitamin & Obat', unit: 'Strip' },
+    { id: 'p8', name: 'Tali Tambang Sapi 10m', price: 35000, img: 'https://images.unsplash.com/photo-1518557984649-7b161c230cfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80', category: 'Peralatan', unit: 'Pcs' }
 ];
 
 let cart = []; // Array of objects { product: Object, qty: Number, selected: Boolean }
@@ -542,9 +545,7 @@ function processPayment() {
     updateCartBadge();
     renderCart();
     
-    alert('Pembayaran Berhasil! Pesanan Anda sedang dikemas.');
-    
-    // Reset tab dan tampilkan
+    // Tampilkan screen pesanan
     currentOrderTab = 'all';
     const pills = document.querySelectorAll('#screen-orders .pill');
     if (pills && pills.length > 0) {
@@ -653,6 +654,110 @@ function saveProfile() {
     navigateTo('screen-user');
 }
 
+// --- KONSULTASI LOGIC ---
+let isEmergencyMode = false;
+let selectedDoctorName = '';
+
+function bukaKonsultasiNormal() {
+    isEmergencyMode = false;
+    navigateTo('screen-doctor-list');
+}
+
+function selectDoctor(docName) {
+    selectedDoctorName = docName;
+    const modalTitle = document.getElementById('confirm-doctor-name');
+    if(modalTitle) modalTitle.innerText = `Mulai konsultasi dengan ${docName}?`;
+    openModal('doctor-confirm-modal');
+}
+
+function proceedToConsultation() {
+    closeModal('doctor-confirm-modal');
+    startConsultation(selectedDoctorName, false);
+}
+
+function bukaKonsultasiDarurat() {
+    isEmergencyMode = true;
+    
+    let criticalCattle = null;
+    for (const key in cattleData) {
+        if (cattleData[key].title === 'Butuh Perhatian') {
+            criticalCattle = { name: key.charAt(0).toUpperCase() + key.slice(1), data: cattleData[key] };
+            break;
+        }
+    }
+    
+    startConsultation('Drh. Wahyu S.', true, criticalCattle);
+}
+
+function startConsultation(doctorName, isEmergency, criticalCattle = null) {
+    navigateTo('screen-konsultasi');
+    
+    const doctorNameEl = document.querySelector('#screen-konsultasi h3');
+    if(doctorNameEl) doctorNameEl.innerText = doctorName;
+    
+    const banner = document.getElementById('emergency-banner');
+    const chips = document.getElementById('quick-reply-chips');
+    const chatBox = document.getElementById('chat-box');
+    
+    chatBox.innerHTML = `
+        <div style="text-align: center; margin-bottom: 10px;">
+            <span style="background: #e2e8f0; color: #64748b; font-size: 11px; padding: 4px 10px; border-radius: 12px;">Hari Ini</span>
+        </div>
+        <div id="chat-spacer" style="height: 10px;"></div>
+    `;
+    
+    if (isEmergency) {
+        if (banner) banner.style.display = 'block';
+        if (chips) chips.style.display = 'flex';
+        
+        let initialMessage = '';
+        if (criticalCattle) {
+            if (banner) {
+                banner.style.background = 'var(--red)';
+                banner.innerText = `${criticalCattle.name} — Suhu ${criticalCattle.data.temp}°C · ${criticalCattle.data.mapZone}`;
+            }
+            initialMessage = `Halo Sandi, saya melihat ada peringatan dari ${criticalCattle.name}. Tolong ceritakan kondisinya saat ini — apakah sapi tampak lesu atau ada gejala lain?`;
+        } else {
+            if (banner) {
+                banner.style.background = '#f59e0b';
+                banner.innerText = "Semua ternak dalam kondisi normal. Apakah ada kekhawatiran tertentu?";
+            }
+            initialMessage = "Halo Sandi, saya lihat status ternak Anda aman. Apakah ada kekhawatiran darurat yang ingin Anda sampaikan?";
+        }
+        
+        appendDoctorMessage(initialMessage);
+    } else {
+        if (banner) banner.style.display = 'none';
+        if (chips) chips.style.display = 'none';
+        appendDoctorMessage("Halo Sandi! Ada yang bisa saya bantu hari ini?");
+    }
+}
+
+function appendDoctorMessage(text) {
+    const chatBox = document.getElementById('chat-box');
+    const spacer = document.getElementById('chat-spacer');
+    const timeString = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const doctorHTML = `
+        <div style="display: flex; gap: 10px; max-width: 85%;">
+            <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?auto=format&fit=crop&w=150&q=80" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-start; margin-top: 2px;">
+            <div style="background: white; padding: 6px 12px 8px; border-radius: 0 8px 8px 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); position: relative; border: 1px solid #e2e8f0;">
+                <p style="font-size: 14.5px; color: var(--text-dark); margin: 0; line-height: 1.4;">${text}</p>
+                <span style="font-size: 11px; color: #94a3b8; display: block; text-align: right; margin-top: -5px; margin-bottom: -4px; float: right; margin-left: 10px;">${timeString}</span>
+                <div style="clear: both;"></div>
+            </div>
+        </div>
+    `;
+    if (spacer) spacer.insertAdjacentHTML('beforebegin', doctorHTML);
+    else chatBox.insertAdjacentHTML('beforeend', doctorHTML);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function sendQuickReply(text) {
+    const input = document.getElementById('chat-input');
+    if(input) input.value = text;
+    sendMessage();
+}
+
 // Fitur Chat Dokter
 function sendMessage() {
     const input = document.getElementById('chat-input');
@@ -661,20 +766,22 @@ function sendMessage() {
     if (!message) return;
 
     const chatBox = document.getElementById('chat-box');
+    const spacer = document.getElementById('chat-spacer');
+    const timeString = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 
     // Buat elemen bubble user
     const userHTML = `
         <div style="display: flex; gap: 10px; max-width: 85%; align-self: flex-end;">
-            <div style="background: var(--blue-primary); padding: 12px 16px; border-radius: 16px 16px 0 16px; box-shadow: var(--shadow-sm);">
-                <p style="font-size: 14px; color: white; margin: 0; line-height: 1.5;">${message}</p>
-                <span style="font-size: 10px; color: rgba(255,255,255,0.7); margin-top: 5px; display: block; text-align: right;">Baru saja</span>
+            <div style="background: var(--blue-primary); padding: 6px 12px 8px; border-radius: 8px 0 8px 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); position: relative;">
+                <p style="font-size: 14.5px; color: white; margin: 0; line-height: 1.4;">${message}</p>
+                <span style="font-size: 11px; color: rgba(255,255,255,0.7); display: block; text-align: right; margin-top: -5px; margin-bottom: -4px; float: right; margin-left: 10px;">${timeString} <i class="fa-solid fa-check-double" style="font-size: 10px; color: white;"></i></span>
+                <div style="clear: both;"></div>
             </div>
         </div>
     `;
     
-    // Tambahkan ke chatbox sebelum spacer
-    const spacer = chatBox.lastElementChild;
-    spacer.insertAdjacentHTML('beforebegin', userHTML);
+    if (spacer) spacer.insertAdjacentHTML('beforebegin', userHTML);
+    else chatBox.insertAdjacentHTML('beforeend', userHTML);
     input.value = '';
     
     // Scroll ke bawah
@@ -684,44 +791,49 @@ function sendMessage() {
     const typingId = 'typing-' + Date.now();
     const typingHTML = `
         <div id="${typingId}" style="display: flex; gap: 10px; max-width: 85%;">
-            <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Drh" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
-            <div style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; border: 1px solid #e2e8f0; display: flex; align-items: center;">
-                <p style="font-size: 12px; color: #94a3b8; margin: 0; font-style: italic;">Sedang mengetik...</p>
+            <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?auto=format&fit=crop&w=150&q=80" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-start; margin-top: 2px;">
+            <div style="background: white; padding: 8px 16px; border-radius: 0 8px 8px 8px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); display: flex; align-items: center; border: 1px solid #e2e8f0;">
+                <p style="font-size: 13px; color: #94a3b8; margin: 0; font-style: italic;">Sedang mengetik...</p>
             </div>
         </div>
     `;
-    spacer.insertAdjacentHTML('beforebegin', typingHTML);
+    if (spacer) spacer.insertAdjacentHTML('beforebegin', typingHTML);
+    else chatBox.insertAdjacentHTML('beforeend', typingHTML);
     chatBox.scrollTop = chatBox.scrollHeight;
 
-    // Balasan otomatis dari dokter setelah 2 detik
+    // Balasan otomatis dari dokter setelah 1.5 detik
     setTimeout(() => {
         // Hapus indikator mengetik
         const typingElement = document.getElementById(typingId);
         if (typingElement) typingElement.remove();
 
-        const replyList = [
-            "Baik, tolong pisahkan sapi tersebut ke kandang karantina untuk mencegah penularan jika itu gejala PMK.",
-            "Saya akan segera ke peternakan Anda. Tolong siapkan air bersih dan biarkan kandang tetap terbuka untuk sirkulasi udara.",
-            "Tolong periksa apakah ada luka melepuh di area mulut dan kukunya? Segera fotokan ke saya.",
-            "Sementara berikan vitamin B-kompleks dan pastikan ia tetap minum air yang cukup."
-        ];
+        const msgLower = message.toLowerCase();
+        let replyText = "Baik, tolong pisahkan sapi tersebut ke kandang karantina untuk mencegah penularan jika itu gejala awal. Saya akan segera ke peternakan Anda.";
         
-        // Pilih balasan acak
-        const replyText = replyList[Math.floor(Math.random() * replyList.length)];
+        // 5 pasang QA dummy
+        if (msgLower.includes("demam") || msgLower.includes("panas")) {
+            replyText = "Jika sapi mengalami demam, segera kompres atau berikan air minum yang cukup. Tolong periksa suhu pastinya, lalu informasikan ke saya agar saya bisa menyiapkan obat penurun panas (antipiretik).";
+        } else if (msgLower.includes("pmk") || msgLower.includes("mulut") || msgLower.includes("kuku") || msgLower.includes("luka")) {
+            replyText = "Tolong periksa apakah ada luka melepuh di area mulut dan sela kuku? Jika iya, segera pisahkan sapi tersebut dari kawanannya dan semprotkan desinfektan di sekitar kandang.";
+        } else if (msgLower.includes("pakan") || msgLower.includes("makan") || msgLower.includes("nafsu")) {
+            replyText = "Nafsu makan menurun bisa jadi gejala awal cacingan atau masalah pencernaan. Coba berikan pakan hijauan segar dan sedikit tetes tebu (molase) untuk memancing seleranya.";
+        } else if (msgLower.includes("bunting") || msgLower.includes("hamil") || msgLower.includes("lahir")) {
+            replyText = "Untuk sapi bunting, pastikan asupan nutrisinya ditambah 20% dan jangan biarkan kandang licin. Apakah sudah masuk trimester terakhir?";
+        } else if (msgLower.includes("vaksin") || msgLower.includes("suntik")) {
+            replyText = "Vaksinasi rutin sangat penting. Saya bisa jadwalkan kunjungan minggu depan untuk vaksinasi PMK dan Anthrax. Apakah semua sapi di Kandang B sudah siap?";
+        }
 
-        const doctorHTML = `
-            <div style="display: flex; gap: 10px; max-width: 85%;">
-                <img src="https://images.unsplash.com/photo-1612349317150-e410f624c427?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Drh" style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover; align-self: flex-end;">
-                <div style="background: white; padding: 12px 16px; border-radius: 16px 16px 16px 0; box-shadow: var(--shadow-sm); border: 1px solid #e2e8f0;">
-                    <p style="font-size: 14px; color: var(--text-dark); margin: 0; line-height: 1.5;">${replyText}</p>
-                    <span style="font-size: 10px; color: #94a3b8; margin-top: 5px; display: block;">Baru saja</span>
-                </div>
-            </div>
-        `;
-        
-        spacer.insertAdjacentHTML('beforebegin', doctorHTML);
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }, 2000);
+        if (isEmergencyMode) {
+            if (msgLower.includes("membaik")) {
+                replyText = "Syukurlah. Sesi konsultasi darurat saya akhiri untuk saat ini. Mohon tetap pantau kondisi ternak secara berkala.";
+                setTimeout(() => {
+                    alert("Pengingat: Pantau kondisi ternak dalam 24 jam ke depan.");
+                }, 1000);
+            }
+        }
+
+        appendDoctorMessage(replyText);
+    }, 1500);
 }
 
 // Menutup modal jika klik di luar area modal content
@@ -746,4 +858,343 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Tambahkan efek ripple secara dinamis ke tombol & elemen interaktif
+    const interactiveElements = document.querySelectorAll('.btn-primary, .btn-secondary, .btn-add-cart, .menu-item, .summary-box, .nav-item, .list-item, .edu-tab');
+    interactiveElements.forEach(el => {
+        if(!el.classList.contains('ripple')) el.classList.add('ripple');
+    });
+    
+    // Initialize heart rate animation
+    setTimeout(initHeartRateChart, 100);
+    
+    // Initialize Edukasi Tab
+    renderEdu();
 });
+
+// --- ANIMATED HEART RATE CHART ---
+let heartRateInterval;
+function initHeartRateChart() {
+    const canvas = document.getElementById('heartRateChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    
+    const w = rect.width;
+    const h = rect.height;
+    
+    let data = Array(40).fill(60);
+    if (heartRateInterval) clearInterval(heartRateInterval);
+    
+    heartRateInterval = setInterval(() => {
+        let isSpike = Math.random() > 0.7;
+        let newValue = 60 + (Math.random() * 8 - 4);
+        if (isSpike) newValue += (Math.random() > 0.5 ? 25 : -15);
+        
+        data.push(newValue);
+        data.shift();
+        
+        const bpmEl = document.getElementById('vital-bpm');
+        if (bpmEl) bpmEl.innerText = Math.round(newValue);
+        
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = '#f1f5f9';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i < h; i += 20) {
+            ctx.moveTo(0, i);
+            ctx.lineTo(w, i);
+        }
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(0, h - (data[0] / 120) * h);
+        for (let i = 1; i < data.length; i++) {
+            let x = (i / (data.length - 1)) * w;
+            let y = h - (data[i] / 120) * h;
+            if(y < 10) y = 10;
+            if(y > h - 10) y = h - 10;
+            ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = 'var(--blue-primary)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+    }, 3000);
+}
+
+// --- EDUKASI DATA ---
+const eduArticles = [
+    { id: 1, title: 'Tindakan Pencegahan PMK Berdasarkan Analisis Cuaca Saat Ini', category: 'Rekomendasi AI', views: 273, author: 'Sistem AI MooApps', date: '06 Juni 2026', img: 'https://images.unsplash.com/photo-1570044565651-7f0535dc6a2c?auto=format&fit=crop&w=400&q=80', content: 'Penyakit Mulut dan Kuku (PMK) sangat mudah menyebar pada musim peralihan. Pastikan sanitasi kandang dijaga dan vitamin ditingkatkan...' },
+    { id: 2, title: 'Formulasi Pakan Hijauan untuk Penggemukan Sapi Potong', category: 'Pakan', views: 1450, author: 'Drh. Wahyu', date: '02 Juni 2026', img: 'https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?auto=format&fit=crop&w=400&q=80', content: 'Penggemukan sapi potong membutuhkan komposisi nutrisi yang tepat. Campuran rumput gajah, lamtoro, dan konsentrat dengan rasio 60:40...' },
+    { id: 3, title: 'Peluang Usaha Peternakan Menjelang Idul Adha 2026', category: 'Bisnis', views: 890, author: 'Budi Santoso', date: '28 Mei 2026', img: 'https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=400&q=80', content: 'Meningkatnya permintaan sapi qurban tahun ini menjadi peluang emas. Persiapkan sapi dengan berat minimal 250kg mulai dari sekarang...' },
+    { id: 4, title: 'Gejala Awal Sapi Terkena Cacingan Hati', category: 'Penyakit', views: 520, author: 'Drh. Andi', date: '25 Mei 2026', img: 'https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=400&q=80', content: 'Fasciolosis atau cacing hati sering menyerang sapi yang digembalakan di area basah. Perhatikan tanda-tanda bulu kusam dan nafsu makan turun...' },
+    { id: 5, title: 'Tips Menjaga Siklus Reproduksi Sapi Betina', category: 'Reproduksi', views: 312, author: 'Drh. Sari', date: '20 Mei 2026', img: 'https://images.unsplash.com/photo-1543329977-cfc8163f9b2f?auto=format&fit=crop&w=400&q=80', content: 'Keberhasilan Inseminasi Buatan (IB) sangat bergantung pada ketepatan deteksi birahi. Pastikan Anda mengamati tanda-tanda birahi setiap pagi...' },
+    { id: 6, title: 'Memilih Peralatan Cukur Kuku Sapi yang Tepat', category: 'Peralatan', views: 201, author: 'Tim MooApps', date: '15 Mei 2026', img: 'https://images.unsplash.com/photo-1628169145199-a8c62c3e414c?auto=format&fit=crop&w=400&q=80', content: 'Perawatan kuku (hoof trimming) sangat penting untuk mencegah kepincangan. Gunakan gerinda khusus dengan mata pisau tumpul...' }
+];
+
+const eduVideos = [
+    { id: 1, title: 'Cara Pasang Kalung Sensor IoT', duration: '3:45', img: 'https://images.unsplash.com/photo-1596558450250-9c16efdd6d7f?auto=format&fit=crop&w=400&q=80' },
+    { id: 2, title: 'Teknik Palpasi Rektal Sapi Bunting', duration: '8:12', img: 'https://images.unsplash.com/photo-1543329977-cfc8163f9b2f?auto=format&fit=crop&w=400&q=80' },
+    { id: 3, title: 'Manajemen Kandang Sapi Potong', duration: '12:30', img: 'https://images.unsplash.com/photo-1603048297172-c92544798d5e?auto=format&fit=crop&w=400&q=80' },
+    { id: 4, title: 'Membaca Data Sensor di MooApps', duration: '5:20', img: 'https://images.unsplash.com/photo-1628169145199-a8c62c3e414c?auto=format&fit=crop&w=400&q=80' }
+];
+
+const eduModules = [
+    { id: 1, title: 'Dasar Pemeliharaan Pedet (Anak Sapi)', desc: 'Panduan lengkap merawat anak sapi dari lahir hingga lepas sapih.', total: 5, completed: 2, items: ['Pemberian Kolostrum', 'Pemotongan Tali Pusar', 'Pengenalan Pakan Padat', 'Vaksinasi Awal', 'Penyapihan'] },
+    { id: 2, title: 'Manajemen Pakan Fermentasi', desc: 'Cara membuat silase berkualitas tinggi untuk musim kemarau.', total: 4, completed: 0, items: ['Pemilihan Rumput', 'Proses Pelayuan', 'Pencampuran EM4', 'Penyimpanan Drum'] },
+    { id: 3, title: 'Deteksi Dini Penyakit Mulut & Kuku', desc: 'Modul AI interaktif untuk mengenali gejala PMK sejak dini.', total: 3, completed: 3, items: ['Pengenalan Gejala', 'Tindakan Karantina', 'Laporan ke Dinas'] }
+];
+
+let currentEduTab = 'artikel';
+let currentArticleCat = 'Semua';
+
+function switchEduTab(el, tab) {
+    document.querySelectorAll('.edu-tab').forEach(e => {
+        e.classList.remove('active');
+        e.style.color = 'var(--gray-text)';
+        e.style.borderBottom = 'none';
+        e.style.fontWeight = '500';
+    });
+    el.classList.add('active');
+    el.style.color = 'var(--blue-primary)';
+    el.style.borderBottom = '2px solid var(--blue-primary)';
+    el.style.fontWeight = '600';
+    
+    currentEduTab = tab;
+    
+    const articleFilters = document.getElementById('edu-article-filters');
+    if(tab === 'artikel') {
+        articleFilters.style.display = 'flex';
+    } else {
+        articleFilters.style.display = 'none';
+    }
+    
+    renderEdu();
+}
+
+function filterArticleCat(el, cat) {
+    document.getElementById('edu-article-filters').querySelectorAll('.pill').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
+    currentArticleCat = cat;
+    renderEdu();
+}
+
+function filterEdu() {
+    renderEdu();
+}
+
+function renderEdu() {
+    const container = document.getElementById('edu-content-container');
+    if(!container) return;
+    const query = document.getElementById('edu-search').value.toLowerCase();
+    let html = '';
+    
+    if(currentEduTab === 'artikel') {
+        let filtered = eduArticles.filter(a => {
+            const matchQuery = a.title.toLowerCase().includes(query) || a.content.toLowerCase().includes(query);
+            const matchCat = currentArticleCat === 'Semua' || a.category === currentArticleCat;
+            return matchQuery && matchCat;
+        });
+        
+        if(filtered.length === 0) {
+            html = `<div class="text-center text-gray" style="padding: 40px 0;"><i class="fa-solid fa-file-excel mb-10" style="font-size:40px;"></i><p>Artikel tidak ditemukan</p></div>`;
+        } else {
+            html = '<div class="article-list">';
+            filtered.forEach(a => {
+                html += `
+                <div class="article-card ripple" onclick="openArticle(${a.id})" style="cursor:pointer;">
+                    <img src="${a.img}" class="article-img">
+                    <div class="article-top">
+                        <span class="tag bg-blue-light text-blue">${a.category.toUpperCase()}</span>
+                        <span class="views"><i class="fa-regular fa-eye"></i> ${a.views}</span>
+                    </div>
+                    <h4>${a.title}</h4>
+                    <p class="author"><i class="fa-solid fa-user"></i> ${a.author}</p>
+                </div>`;
+            });
+            html += '</div>';
+        }
+    } else if(currentEduTab === 'video') {
+        let filtered = eduVideos.filter(v => v.title.toLowerCase().includes(query));
+        if(filtered.length === 0) {
+             html = `<div class="text-center text-gray" style="padding: 40px 0;"><p>Video tidak ditemukan</p></div>`;
+        } else {
+             html = '<div class="grid-menu" style="grid-template-columns: 1fr;">';
+             filtered.forEach(v => {
+                 html += `
+                 <div class="card p-0 ripple" style="overflow:hidden; cursor:pointer;" onclick="openVideo('${v.title}', '${v.duration}')">
+                     <div style="position:relative; height: 160px;">
+                         <img src="${v.img}" style="width:100%; height:100%; object-fit:cover;">
+                         <div style="position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center;">
+                             <i class="fa-solid fa-play" style="font-size:30px; color:white;"></i>
+                         </div>
+                         <div style="position:absolute; bottom:10px; right:10px; background:rgba(0,0,0,0.7); color:white; font-size:11px; padding:2px 6px; border-radius:4px;">${v.duration}</div>
+                     </div>
+                     <div style="padding: 15px;">
+                         <h4 class="text-dark">${v.title}</h4>
+                     </div>
+                 </div>`;
+             });
+             html += '</div>';
+        }
+    } else if(currentEduTab === 'modul') {
+        let filtered = eduModules.filter(m => m.title.toLowerCase().includes(query));
+        if(filtered.length === 0) {
+             html = `<div class="text-center text-gray" style="padding: 40px 0;"><p>Modul tidak ditemukan</p></div>`;
+        } else {
+             html = '<div style="display:flex; flex-direction:column; gap:16px;">';
+             filtered.forEach(m => {
+                 let perc = Math.round((m.completed/m.total)*100);
+                 html += `
+                 <div class="card ripple" style="cursor:pointer;" onclick="openModul(${m.id})">
+                     <h4 class="text-dark mb-5">${m.title}</h4>
+                     <p class="text-small text-gray mb-10">${m.desc}</p>
+                     <div class="d-flex-between mb-5">
+                         <span class="text-small" style="font-weight:600; color:var(--blue-primary);">${m.completed}/${m.total} Selesai</span>
+                         <span class="text-small text-gray">${perc}%</span>
+                     </div>
+                     <div style="width:100%; height:4px; background:#f1f5f9; border-radius:2px; overflow:hidden;">
+                         <div style="width:${perc}%; height:100%; background:var(--blue-primary);"></div>
+                     </div>
+                 </div>`;
+             });
+             html += '</div>';
+        }
+    }
+    
+    container.innerHTML = html;
+}
+
+function openArticle(id) {
+    const a = eduArticles.find(x => x.id === id);
+    if(!a) return;
+    
+    document.getElementById('article-detail-img').style.background = `linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.8)), url('${a.img}') center/cover`;
+    document.getElementById('article-detail-title').innerText = a.title;
+    document.getElementById('article-detail-author').innerHTML = `<i class="fa-solid fa-user"></i> ${a.author}`;
+    document.getElementById('article-detail-date').innerText = a.date;
+    document.getElementById('article-detail-tags').innerHTML = `<span class="tag bg-blue-light text-blue">${a.category.toUpperCase()}</span>`;
+    
+    document.getElementById('article-detail-body').innerHTML = `
+        <p style="margin-bottom: 15px;">${a.content}</p>
+        <p style="margin-bottom: 15px;">MooApps menyediakan fitur pintar untuk mendukung keseharian peternak. Dalam panduan ini, Anda akan belajar langkah-langkah krusial untuk menjaga produktivitas ternak Anda tetap optimal.</p>
+        <h4 style="color: var(--text-dark); margin: 20px 0 10px;">Langkah Penting</h4>
+        <ul style="padding-left: 20px; margin-bottom: 15px;">
+            <li>Periksa kondisi lingkungan kandang secara rutin.</li>
+            <li>Gunakan data IoT dari MooApps untuk memantau anomali kesehatan.</li>
+            <li>Konsultasikan gejala yang mencurigakan kepada dokter hewan secepatnya.</li>
+        </ul>
+        <p>Dengan menerapkan prinsip-prinsip tersebut, Anda telah berinvestasi pada masa depan peternakan yang lebih sehat dan menguntungkan.</p>
+    `;
+    
+    navigateTo('screen-article-detail');
+}
+
+let isBookmarked = false;
+function toggleBookmark() {
+    isBookmarked = !isBookmarked;
+    const btn = document.getElementById('article-bookmark-btn');
+    if(isBookmarked) {
+        btn.classList.remove('fa-regular');
+        btn.classList.add('fa-solid');
+        btn.style.color = 'var(--yellow)';
+    } else {
+        btn.classList.remove('fa-solid');
+        btn.classList.add('fa-regular');
+        btn.style.color = 'white';
+    }
+}
+
+// Video Player logic
+let videoInterval;
+function openVideo(title, duration) {
+    document.getElementById('video-modal-title').innerText = title;
+    document.getElementById('video-duration').innerText = duration;
+    document.getElementById('video-time').innerText = '0:00';
+    document.getElementById('video-progress').style.width = '0%';
+    document.getElementById('video-play-btn').className = "fa-solid fa-play text-white ripple";
+    openModal('video-modal');
+}
+
+document.getElementById('video-play-btn')?.addEventListener('click', function() {
+    const isPlaying = this.classList.contains('fa-pause');
+    if(isPlaying) {
+        this.className = "fa-solid fa-play text-white ripple";
+        clearInterval(videoInterval);
+    } else {
+        this.className = "fa-solid fa-pause text-white ripple";
+        const progress = document.getElementById('video-progress');
+        const timeEl = document.getElementById('video-time');
+        let w = parseFloat(progress.style.width) || 0;
+        
+        videoInterval = setInterval(() => {
+            w += 0.5;
+            if(w >= 100) {
+                w = 100;
+                clearInterval(videoInterval);
+                this.className = "fa-solid fa-rotate-right text-white ripple";
+            }
+            progress.style.width = w + '%';
+            let totalSecs = Math.floor(w * 2); // dummy duration map
+            let mins = Math.floor(totalSecs / 60);
+            let secs = totalSecs % 60;
+            timeEl.innerText = `${mins}:${secs.toString().padStart(2, '0')}`;
+        }, 100);
+    }
+});
+
+function stopVideo() {
+    clearInterval(videoInterval);
+}
+
+// Modul Edukasi Logic
+function openModul(id) {
+    const m = eduModules.find(x => x.id === id);
+    if(!m) return;
+    
+    document.getElementById('modul-modal-title').innerText = m.title;
+    document.getElementById('modul-modal-progress-text').innerText = `${m.completed}/${m.total} Selesai`;
+    let perc = Math.round((m.completed/m.total)*100);
+    document.getElementById('modul-modal-progress-bar').style.width = perc + '%';
+    
+    let listHTML = '';
+    m.items.forEach((item, idx) => {
+        let isDone = idx < m.completed;
+        listHTML += `
+        <div class="list-item" style="padding: 12px 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; cursor:pointer;" onclick="toggleModulItem(${m.id}, ${idx}, this)">
+            <i class="${isDone ? 'fa-solid fa-circle-check text-green' : 'fa-regular fa-circle text-gray'}" style="font-size: 20px;"></i>
+            <span style="font-size: 14px; font-weight:500; color: ${isDone ? 'var(--gray-text)' : 'var(--text-dark)'}; text-decoration: ${isDone ? 'line-through' : 'none'};">${item}</span>
+        </div>`;
+    });
+    
+    document.getElementById('modul-modal-list').innerHTML = listHTML;
+    openModal('modul-modal');
+}
+
+function toggleModulItem(modulId, itemIdx, el) {
+    const m = eduModules.find(x => x.id === modulId);
+    let isDone = el.querySelector('i').classList.contains('fa-solid');
+    
+    if(isDone) {
+        m.completed--;
+        el.querySelector('i').className = 'fa-regular fa-circle text-gray';
+        el.querySelector('span').style.color = 'var(--text-dark)';
+        el.querySelector('span').style.textDecoration = 'none';
+    } else {
+        m.completed++;
+        el.querySelector('i').className = 'fa-solid fa-circle-check text-green';
+        el.querySelector('span').style.color = 'var(--gray-text)';
+        el.querySelector('span').style.textDecoration = 'line-through';
+    }
+    
+    document.getElementById('modul-modal-progress-text').innerText = `${m.completed}/${m.total} Selesai`;
+    let perc = Math.round((m.completed/m.total)*100);
+    document.getElementById('modul-modal-progress-bar').style.width = perc + '%';
+    
+    renderEdu();
+}
